@@ -3,7 +3,7 @@
     "title": "1991 Nissan Skyline R32 GTR Series 1",
     "slug": "1991-nissan-skyline-r32-gtr-series-1",
     "price": "A$79,990",
-    "status": "available",
+    "status": "sold",
     "listed_date": "8/2",
     "fb_item_id": "1299770996546914",
     "description_file": "assets/stock-sync/1991-nissan-skyline-r32-gtr-series-1/description.txt",
@@ -20,7 +20,7 @@
     "title": "1990 Nissan Skyline R32 GTR",
     "slug": "1990-nissan-skyline-r32-gtr",
     "price": "A$78,500",
-    "status": "available",
+    "status": "sold",
     "listed_date": "8/1",
     "fb_item_id": "1626504299134677",
     "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtr/description.txt",
@@ -37,7 +37,7 @@
     "title": "1989 Nissan Skyline R32 GTR Series 1",
     "slug": "1989-nissan-skyline-r32-gtr-series-1",
     "price": "A$72,000",
-    "status": "available",
+    "status": "sold",
     "listed_date": "7/25",
     "fb_item_id": "1587810172715035",
     "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1/description.txt",
@@ -199,5 +199,698 @@
       "assets/stock-sync/1994-nissan-skyline-r32-gtr-2.8l/photo-4.jpg"
     ],
     "synced_at": "2026-08-03"
+  },
+  {
+    "title": "1994 Nissan Skyline R33 GTST",
+    "slug": "1994-nissan-skyline-r33-gtst",
+    "price": "$37,500",
+    "status": "sold",
+    "listed_date": "10/14/2025",
+    "fb_item_id": "1073363298032262",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r33-gtst/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r33-gtst/photo-1.png",
+      "assets/stock-sync/1994-nissan-skyline-r33-gtst/photo-2.png",
+      "assets/stock-sync/1994-nissan-skyline-r33-gtst/photo-3.png"
+    ],
+    "synced_at": "2026-08-03"
+  },
+  {
+    "title": "1995 Nissan Skyline R33 GTR Vspec",
+    "slug": "1995-nissan-skyline-r33-gtr-vspec-an0",
+    "price": "A$90,000",
+    "status": "available",
+    "listed_date": "12/21",
+    "fb_item_id": "2801066890309126",
+    "description_file": "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-an0/description.txt",
+    "photos": [
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-an0/photo-1.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-an0/photo-2.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-an0/photo-3.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-an0/photo-4.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-an0/photo-5.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1989 Nissan Skyline R32 GTR Series 1",
+    "slug": "1989-nissan-skyline-r32-gtr-series-1-zenitani-os",
+    "price": "A$82,500",
+    "status": "available",
+    "listed_date": "12/20",
+    "fb_item_id": "1790283028744676",
+    "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/description.txt",
+    "photos": [
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/photo-1.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/photo-2.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/photo-3.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/photo-4.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTS4",
+    "slug": "1990-nissan-skyline-r32-gts4-mspec",
+    "price": "A$38,500",
+    "status": "available",
+    "listed_date": "12/20",
+    "fb_item_id": "1199017485932605",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gts4-mspec/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gts4-mspec/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gts4-mspec/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gts4-mspec/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1989 Nissan Skyline R32 GTR Series 1 24U",
+    "slug": "1989-nissan-skyline-r32-gtr-series-1-24u-n1",
+    "price": "A$79,500",
+    "status": "available",
+    "listed_date": "12/18",
+    "fb_item_id": "1396107759125615",
+    "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-24u-n1/description.txt",
+    "photos": [
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-24u-n1/photo-1.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-24u-n1/photo-2.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-24u-n1/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR Series 2",
+    "slug": "1992-nissan-skyline-r32-gtr-series-2-th1",
+    "price": "A$77,500",
+    "status": "available",
+    "listed_date": "12/15",
+    "fb_item_id": "1150508507866355",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Series 3",
+    "slug": "1994-nissan-skyline-r32-gtr-series-3-326-white-h-racing",
+    "price": "A$79,500",
+    "status": "available",
+    "listed_date": "12/13",
+    "fb_item_id": "1877462316908051",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-h-racing/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-h-racing/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-h-racing/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-h-racing/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR AH3",
+    "slug": "1992-nissan-skyline-r32-gtr-ah3-red-pearl",
+    "price": "A$72,500",
+    "status": "available",
+    "listed_date": "12/3",
+    "fb_item_id": "1677005657452742",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-ah3-red-pearl/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-ah3-red-pearl/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-ah3-red-pearl/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-ah3-red-pearl/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1995 Nissan Skyline R33 GTR Vspec R-Tune R1",
+    "slug": "1995-nissan-skyline-r33-gtr-vspec-r-tune-r1-omori",
+    "price": "A$285,000",
+    "status": "available",
+    "listed_date": "11/13",
+    "fb_item_id": "1424883324042050",
+    "description_file": "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-r-tune-r1-omori/description.txt",
+    "photos": [
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-r-tune-r1-omori/photo-1.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-r-tune-r1-omori/photo-2.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-r-tune-r1-omori/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1991 Lamborghini Diablo RHD Pre VT",
+    "slug": "1991-lamborghini-diablo-rhd-pre-vt",
+    "price": "A$650,000",
+    "status": "available",
+    "listed_date": "11/2",
+    "fb_item_id": "2651101678674064",
+    "description_file": "assets/stock-sync/1991-lamborghini-diablo-rhd-pre-vt/description.txt",
+    "photos": [
+      "assets/stock-sync/1991-lamborghini-diablo-rhd-pre-vt/photo-1.jpg",
+      "assets/stock-sync/1991-lamborghini-diablo-rhd-pre-vt/photo-2.jpg",
+      "assets/stock-sync/1991-lamborghini-diablo-rhd-pre-vt/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1998 Nissan Skyline R33 GTR Series 3",
+    "slug": "1998-nissan-skyline-r33-gtr-series-3-qm1-white",
+    "price": "A$92,000",
+    "status": "sold",
+    "listed_date": "12/9",
+    "fb_item_id": "1168236922567557",
+    "description_file": "assets/stock-sync/1998-nissan-skyline-r33-gtr-series-3-qm1-white/description.txt",
+    "photos": [
+      "assets/stock-sync/1998-nissan-skyline-r33-gtr-series-3-qm1-white/photo-1.jpg",
+      "assets/stock-sync/1998-nissan-skyline-r33-gtr-series-3-qm1-white/photo-2.jpg",
+      "assets/stock-sync/1998-nissan-skyline-r33-gtr-series-3-qm1-white/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R33 GTST",
+    "slug": "1994-nissan-skyline-r33-gtst-black-kh3",
+    "price": "A$37,500",
+    "status": "sold",
+    "listed_date": "11/30",
+    "fb_item_id": "1702066338598837",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r33-gtst-black-kh3/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r33-gtst-black-kh3/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r33-gtst-black-kh3/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r33-gtst-black-kh3/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1995 Nissan Skyline R33 GTR Vspec",
+    "slug": "1995-nissan-skyline-r33-gtr-vspec-qm1-05u",
+    "price": "A$85,000",
+    "status": "sold",
+    "listed_date": "11/23",
+    "fb_item_id": "1918738945924606",
+    "description_file": "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-qm1-05u/description.txt",
+    "photos": [
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-qm1-05u/photo-1.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-qm1-05u/photo-2.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-vspec-qm1-05u/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTST Mspec",
+    "slug": "1992-nissan-skyline-r32-gtst-mspec-732-black",
+    "price": "A$37,000",
+    "status": "sold",
+    "listed_date": "11/28",
+    "fb_item_id": "2925332067850423",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-732-black/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-732-black/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-732-black/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-732-black/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR Series 2",
+    "slug": "1992-nissan-skyline-r32-gtr-series-2-th1-midnight-blue-sold",
+    "price": "A$79,990",
+    "status": "sold",
+    "listed_date": "10/31",
+    "fb_item_id": "2331732774342498",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1-midnight-blue-sold/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1-midnight-blue-sold/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1-midnight-blue-sold/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-th1-midnight-blue-sold/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Series 3",
+    "slug": "1994-nissan-skyline-r32-gtr-series-3-326-white-124k",
+    "price": "A$77,500",
+    "status": "sold",
+    "listed_date": "10/31",
+    "fb_item_id": "1087169587478051",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-124k/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-124k/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-124k/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-326-white-124k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1999 Nissan Skyline R34 GTT",
+    "slug": "1999-nissan-skyline-r34-gtt-qm1-white",
+    "price": "A$55,000",
+    "status": "sold",
+    "listed_date": "10/24",
+    "fb_item_id": "28795076773489265",
+    "description_file": "assets/stock-sync/1999-nissan-skyline-r34-gtt-qm1-white/description.txt",
+    "photos": [
+      "assets/stock-sync/1999-nissan-skyline-r34-gtt-qm1-white/photo-1.jpg",
+      "assets/stock-sync/1999-nissan-skyline-r34-gtt-qm1-white/photo-2.jpg",
+      "assets/stock-sync/1999-nissan-skyline-r34-gtt-qm1-white/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR 2.8L",
+    "slug": "1992-nissan-skyline-r32-gtr-2-8l-vcam-th1-door",
+    "price": "A$95,000",
+    "status": "sold",
+    "listed_date": "10/17",
+    "fb_item_id": "1792579238529802",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-2-8l-vcam-th1-door/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-2-8l-vcam-th1-door/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-2-8l-vcam-th1-door/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-2-8l-vcam-th1-door/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1996 Nissan Skyline R33 GTR 2.8L",
+    "slug": "1996-nissan-skyline-r33-gtr-2-8l-qm1-white",
+    "price": "A$95,000",
+    "status": "sold",
+    "listed_date": "10/17",
+    "fb_item_id": "1467634948568022",
+    "description_file": "assets/stock-sync/1996-nissan-skyline-r33-gtr-2-8l-qm1-white/description.txt",
+    "photos": [
+      "assets/stock-sync/1996-nissan-skyline-r33-gtr-2-8l-qm1-white/photo-1.jpg",
+      "assets/stock-sync/1996-nissan-skyline-r33-gtr-2-8l-qm1-white/photo-2.jpg",
+      "assets/stock-sync/1996-nissan-skyline-r33-gtr-2-8l-qm1-white/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR Series 2",
+    "slug": "1992-nissan-skyline-r32-gtr-series-2-326-white-165k",
+    "price": "A$75,000",
+    "status": "sold",
+    "listed_date": "10/17",
+    "fb_item_id": "4185868471722601",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-326-white-165k/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-326-white-165k/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-326-white-165k/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-326-white-165k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1989 Nissan Skyline R32 GTR Series 1",
+    "slug": "1989-nissan-skyline-r32-gtr-series-1-gunmetal-bbs-lm",
+    "price": "A$74,990",
+    "status": "sold",
+    "listed_date": "10/17",
+    "fb_item_id": "1780331109680980",
+    "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-bbs-lm/description.txt",
+    "photos": [
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-bbs-lm/photo-1.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-bbs-lm/photo-2.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-bbs-lm/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTST",
+    "slug": "1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal",
+    "price": "A$38,000",
+    "status": "sold",
+    "listed_date": "10/10",
+    "fb_item_id": "1845663353456888",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Series3",
+    "slug": "1994-nissan-skyline-r32-gtr-series-3-732-black-122k",
+    "price": "A$78,500",
+    "status": "sold",
+    "listed_date": "10/3",
+    "fb_item_id": "1108988845047014",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-732-black-122k/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-732-black-122k/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-732-black-122k/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-732-black-122k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTST Type M",
+    "slug": "1992-nissan-skyline-r32-gtst-typem-stock-kh2-111k",
+    "price": "A$37,000",
+    "status": "sold",
+    "listed_date": "9/26",
+    "fb_item_id": "1806345717037238",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtst-typem-stock-kh2-111k/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-typem-stock-kh2-111k/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-typem-stock-kh2-111k/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-typem-stock-kh2-111k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR Series 2",
+    "slug": "1992-nissan-skyline-r32-gtr-series-2-kh2-gunmetal-advan-152k",
+    "price": "A$76,500",
+    "status": "sold",
+    "listed_date": "9/26",
+    "fb_item_id": "2222136821695243",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kh2-gunmetal-advan-152k/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kh2-gunmetal-advan-152k/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kh2-gunmetal-advan-152k/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kh2-gunmetal-advan-152k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTST",
+    "slug": "1990-nissan-skyline-r32-gtst-sedan-326-white-132k",
+    "price": "A$31,990",
+    "status": "sold",
+    "listed_date": "9/19",
+    "fb_item_id": "2046718936207858",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtst-sedan-326-white-132k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-sedan-326-white-132k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-sedan-326-white-132k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-sedan-326-white-132k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTST",
+    "slug": "1990-nissan-skyline-r32-gtst-series-1-tg0-light-grey-122k",
+    "price": "A$42,000",
+    "status": "sold",
+    "listed_date": "9/5",
+    "fb_item_id": "1640215757463039",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-tg0-light-grey-122k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-tg0-light-grey-122k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-tg0-light-grey-122k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-tg0-light-grey-122k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Series 3",
+    "slug": "1994-nissan-skyline-r32-gtr-series-3-black-gold-meisters-163k",
+    "price": "A$74,990",
+    "status": "sold",
+    "listed_date": "9/5",
+    "fb_item_id": "1485374053422010",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-black-gold-meisters-163k/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-black-gold-meisters-163k/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-black-gold-meisters-163k/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-black-gold-meisters-163k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTR Series 1",
+    "slug": "1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-stock-188k",
+    "price": "A$69,990",
+    "status": "sold",
+    "listed_date": "8/29",
+    "fb_item_id": "1068551706140067",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-stock-188k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-stock-188k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-stock-188k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-stock-188k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Vspec2",
+    "slug": "1994-nissan-skyline-r32-gtr-vspec-2-326-white-107k",
+    "price": "A$99,990",
+    "status": "sold",
+    "listed_date": "8/29",
+    "fb_item_id": "2360543281419673",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-vspec-2-326-white-107k/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-vspec-2-326-white-107k/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-vspec-2-326-white-107k/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-vspec-2-326-white-107k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1989 Nissan Skyline R32 GTR Series 1",
+    "slug": "1989-nissan-skyline-r32-gtr-series-1-gunmetal-precision-6466-159k",
+    "price": "A$77,500",
+    "status": "sold",
+    "listed_date": "8/8",
+    "fb_item_id": "1428968389048964",
+    "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-precision-6466-159k/description.txt",
+    "photos": [
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-precision-6466-159k/photo-1.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-precision-6466-159k/photo-2.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-gunmetal-precision-6466-159k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1995 Nissan Skyline R33 GTR Series 1 LP2",
+    "slug": "1995-nissan-skyline-r33-gtr-series-1-lp2-midnight-purple-119k",
+    "price": "A$85,000",
+    "status": "sold",
+    "listed_date": "6/6",
+    "fb_item_id": "2425171494654888",
+    "description_file": "assets/stock-sync/1995-nissan-skyline-r33-gtr-series-1-lp2-midnight-purple-119k/description.txt",
+    "photos": [
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-series-1-lp2-midnight-purple-119k/photo-1.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-series-1-lp2-midnight-purple-119k/photo-2.jpg",
+      "assets/stock-sync/1995-nissan-skyline-r33-gtr-series-1-lp2-midnight-purple-119k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTST",
+    "slug": "1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k",
+    "price": "A$37,500",
+    "status": "sold",
+    "listed_date": "5/23",
+    "fb_item_id": "2036692933615125",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTR",
+    "slug": "1990-nissan-skyline-r32-gtr-series-1-kh2-ocd-engine-out-service-139k",
+    "price": "A$72,500",
+    "status": "sold",
+    "listed_date": "5/16",
+    "fb_item_id": "26377674448601512",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-ocd-engine-out-service-139k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-ocd-engine-out-service-139k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-ocd-engine-out-service-139k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-ocd-engine-out-service-139k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1989 Nissan Skyline R32 GTR",
+    "slug": "1989-nissan-skyline-r32-gtr-series-1-kh2-impul-rs-78k",
+    "price": "A$67,500",
+    "status": "sold",
+    "listed_date": "5/9",
+    "fb_item_id": "2054625798790439",
+    "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-kh2-impul-rs-78k/description.txt",
+    "photos": [
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-kh2-impul-rs-78k/photo-1.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-kh2-impul-rs-78k/photo-2.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-kh2-impul-rs-78k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1992 Nissan Skyline R32 GTR Series 2",
+    "slug": "1992-nissan-skyline-r32-gtr-series-2-kl0-silver-125k",
+    "price": "A$74,990",
+    "status": "sold",
+    "listed_date": "5/9",
+    "fb_item_id": "2177904689693012",
+    "description_file": "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kl0-silver-125k/description.txt",
+    "photos": [
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kl0-silver-125k/photo-1.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kl0-silver-125k/photo-2.jpg",
+      "assets/stock-sync/1992-nissan-skyline-r32-gtr-series-2-kl0-silver-125k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTR",
+    "slug": "1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k",
+    "price": "A$67,500",
+    "status": "sold",
+    "listed_date": "4/4",
+    "fb_item_id": "1874252563283120",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTR",
+    "slug": "1990-nissan-skyline-r32-gtr-series-1-326-white-open-door-92k",
+    "price": "A$68,500",
+    "status": "sold",
+    "listed_date": "3/28",
+    "fb_item_id": "1569654717437817",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-326-white-open-door-92k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-326-white-open-door-92k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-326-white-open-door-92k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-326-white-open-door-92k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1991 Nissan Skyline R32 GTR 540hp",
+    "slug": "1991-nissan-skyline-r32-gtr-732-black-powercraft-540hp",
+    "price": "A$90,000",
+    "status": "sold",
+    "listed_date": "3/7",
+    "fb_item_id": "1644274329915392",
+    "description_file": "assets/stock-sync/1991-nissan-skyline-r32-gtr-732-black-powercraft-540hp/description.txt",
+    "photos": [
+      "assets/stock-sync/1991-nissan-skyline-r32-gtr-732-black-powercraft-540hp/photo-1.jpg",
+      "assets/stock-sync/1991-nissan-skyline-r32-gtr-732-black-powercraft-540hp/photo-2.jpg",
+      "assets/stock-sync/1991-nissan-skyline-r32-gtr-732-black-powercraft-540hp/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1989 Nissan Skyline R32 GTR 540hp",
+    "slug": "1989-nissan-skyline-r32-gtr-kh2-gunmetal-t51r-540hp",
+    "price": "A$79,999",
+    "status": "sold",
+    "listed_date": "3/7",
+    "fb_item_id": "1407019133978008",
+    "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-kh2-gunmetal-t51r-540hp/description.txt",
+    "photos": [
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-kh2-gunmetal-t51r-540hp/photo-1.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-kh2-gunmetal-t51r-540hp/photo-2.jpg",
+      "assets/stock-sync/1989-nissan-skyline-r32-gtr-kh2-gunmetal-t51r-540hp/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "2016 Toyota Hilux SR5 4X4 AUTO",
+    "slug": "2016-toyota-hilux-sr5-4x4-auto-350k",
+    "price": "A$21,000",
+    "status": "sold",
+    "listed_date": "3/7",
+    "fb_item_id": "4401254123453636",
+    "description_file": "assets/stock-sync/2016-toyota-hilux-sr5-4x4-auto-350k/description.txt",
+    "photos": [
+      "assets/stock-sync/2016-toyota-hilux-sr5-4x4-auto-350k/photo-1.jpg",
+      "assets/stock-sync/2016-toyota-hilux-sr5-4x4-auto-350k/photo-2.jpg",
+      "assets/stock-sync/2016-toyota-hilux-sr5-4x4-auto-350k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Series 3",
+    "slug": "1994-nissan-skyline-r32-gtr-series-3-white-stock-168k",
+    "price": "A$65,000",
+    "status": "sold",
+    "listed_date": "2/28",
+    "fb_item_id": "921522790613171",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-white-stock-168k/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-white-stock-168k/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-white-stock-168k/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-white-stock-168k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTST",
+    "slug": "1990-nissan-skyline-r32-gtst-series-1-dh0-jupiter-green-100k",
+    "price": "A$37,000",
+    "status": "sold",
+    "listed_date": "2/28",
+    "fb_item_id": "1603804157429465",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-dh0-jupiter-green-100k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-dh0-jupiter-green-100k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-dh0-jupiter-green-100k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtst-series-1-dh0-jupiter-green-100k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1993 Nissan Skyline R32 GTR Series 3",
+    "slug": "1993-nissan-skyline-r32-gtr-series-3-326-white-238k",
+    "price": "A$64,995",
+    "status": "sold",
+    "listed_date": "2/14",
+    "fb_item_id": "2267007833791809",
+    "description_file": "assets/stock-sync/1993-nissan-skyline-r32-gtr-series-3-326-white-238k/description.txt",
+    "photos": [
+      "assets/stock-sync/1993-nissan-skyline-r32-gtr-series-3-326-white-238k/photo-1.jpg",
+      "assets/stock-sync/1993-nissan-skyline-r32-gtr-series-3-326-white-238k/photo-2.jpg",
+      "assets/stock-sync/1993-nissan-skyline-r32-gtr-series-3-326-white-238k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1990 Nissan Skyline R32 GTR Series 1",
+    "slug": "1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-oem-88k",
+    "price": "A$73,500",
+    "status": "sold",
+    "listed_date": "2/14",
+    "fb_item_id": "1421138073039624",
+    "description_file": "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-oem-88k/description.txt",
+    "photos": [
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-oem-88k/photo-1.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-oem-88k/photo-2.jpg",
+      "assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-oem-88k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
+  },
+  {
+    "title": "1994 Nissan Skyline R32 GTR Series 3",
+    "slug": "1994-nissan-skyline-r32-gtr-series-3-kl0-silver-oem-82k",
+    "price": "A$72,500",
+    "status": "sold",
+    "listed_date": "2/7",
+    "fb_item_id": "793658383748323",
+    "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-kl0-silver-oem-82k/description.txt",
+    "photos": [
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-kl0-silver-oem-82k/photo-1.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-kl0-silver-oem-82k/photo-2.jpg",
+      "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3-kl0-silver-oem-82k/photo-3.jpg"
+    ],
+    "synced_at": "2026-12-26"
   }
 ]
