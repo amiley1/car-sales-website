@@ -1,13 +1,11 @@
 // ==========================================================================
-// PLACEHOLDER SITE LOGIC (Alpine.js components)
-// Replace FORM_ENDPOINTS below with your real Formspree endpoints before
-// going live. See README.md for setup steps.
+// SITE LOGIC (Alpine.js components)
+// The enquiry form is emailed to the owner through FormSubmit (formsubmit.co).
+// The careers form posts to FormSubmit straight from careers.html so that the
+// resume file is attached.
 // ==========================================================================
 
-const FORM_ENDPOINTS = {
-  enquiry: 'https://formspree.io/f/YOUR_ENQUIRY_FORM_ID',
-  careers: 'https://formspree.io/f/YOUR_CAREERS_FORM_ID',
-};
+const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/alexdmiley@gmail.com';
 
 // Compliance map path data below traces Australia's real state borders
 // (public-domain geography), plotted on a 0 0 500 480 viewBox.
@@ -260,12 +258,14 @@ function enquiryForm() {
       this.error = false;
       const form = e.target;
       try {
-        const res = await fetch(FORM_ENDPOINTS.enquiry, {
+        const res = await fetch(ENQUIRY_ENDPOINT, {
           method: 'POST',
           body: new FormData(form),
           headers: { Accept: 'application/json' },
         });
-        if (res.ok) this.submitted = true;
+        // FormSubmit can answer 200 without sending, so check the body too.
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && String(data.success) === 'true') this.submitted = true;
         else this.error = true;
       } catch (err) {
         this.error = true;
@@ -279,32 +279,13 @@ function enquiryForm() {
   };
 }
 
-// Full application form on careers.html — supports a file upload (Resume/CV),
-// which FormData picks up automatically from the <input type="file">.
+// Careers application (careers.html). A normal form post, so the resume is
+// attached; FormSubmit then sends the visitor back with ?sent=1.
 function careersApplyForm() {
   return {
+    submitted: new URLSearchParams(location.search).get('sent') === '1',
     submitting: false,
-    submitted: false,
-    error: false,
     name: '',
-    async submit(e) {
-      this.submitting = true;
-      this.error = false;
-      const form = e.target;
-      try {
-        const res = await fetch(FORM_ENDPOINTS.careers, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-        });
-        if (res.ok) this.submitted = true;
-        else this.error = true;
-      } catch (err) {
-        this.error = true;
-      } finally {
-        this.submitting = false;
-      }
-    },
     reset() {
       this.submitted = false;
     },

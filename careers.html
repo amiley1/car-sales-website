@@ -118,7 +118,11 @@
           <h2>Apply here</h2>
           <p class="apply-lead">Fill it in, attach your resume, and we'll be in touch. No essays required.</p>
 
-          <form @submit.prevent="submit" enctype="multipart/form-data" x-cloak>
+          <form action="https://formsubmit.co/alexdmiley@gmail.com" method="POST" enctype="multipart/form-data" @submit="submitting = true" @pageshow.window="submitting = false" x-cloak>
+            <input type="hidden" name="_subject" value="Job application from alexmileyjdm.com">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://www.alexmileyjdm.com/careers.html?sent=1#apply">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <div class="field">
               <label for="app-name">Full name</label>
               <input id="app-name" name="name" x-model="name" placeholder="Your full name" required>
@@ -154,12 +158,8 @@
             </div>
             <div class="field">
               <label for="app-resume">Resume / CV</label>
-              <input id="app-resume" name="resume" type="file" required>
+              <input id="app-resume" name="attachment" type="file" required>
             </div>
-
-            <template x-if="error">
-              <div class="form-error">Something went wrong sending that — please try again, or email us directly.</div>
-            </template>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;" :disabled="submitting" x-text="submitting ? 'Sending…' : 'Submit application'"></button>
           </form>
