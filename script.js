@@ -265,6 +265,8 @@ function enquiryForm() {
           method: 'POST',
           body: new FormData(form),
           headers: { Accept: 'application/json' },
+          // Give up rather than spin forever if the form service is down.
+          signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
         });
         // FormSubmit can answer 200 without sending, so check the body too.
         const data = await res.json().catch(() => ({}));

@@ -343,7 +343,7 @@
             </div>
 
             <template x-if="error">
-              <div class="form-error">Something went wrong sending that — please try again, or email us directly.</div>
+              <div class="form-error">We couldn't send that. Please email us at <a href="mailto:alexdmiley@gmail.com">alexdmiley@gmail.com</a> instead.</div>
             </template>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;" :disabled="submitting" x-text="submitting ? 'Sending…' : 'Send enquiry'"></button>
