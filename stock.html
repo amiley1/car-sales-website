@@ -3,11 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Stock — Alex Miley JDM</title>
+<meta name="description" content="Every Skyline GT-R, Supra and JDM car we have for sale, plus recently sold cars. Alex Miley JDM, Gold Coast.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>All Stock — Alex Miley JDM</title>
-<meta name="description" content="PLACEHOLDER — Every car currently for sale at Alex Miley JDM, synced from Facebook Marketplace.">
+<link rel="canonical" href="https://www.alexmileyjdm.com/stock.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alex Miley JDM">
+<meta property="og:title" content="All Stock — Alex Miley JDM">
+<meta property="og:description" content="Every Skyline GT-R, Supra and JDM car we have for sale, plus recently sold cars. Alex Miley JDM, Gold Coast.">
+<meta property="og:image" content="https://www.alexmileyjdm.com/assets/site/hero-r32.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +64,7 @@
   <div class="wrap">
     <div class="eyebrow">For sale now</div>
     <h1>All current stock</h1>
-    <p>Every car we've currently got, synced straight from our Facebook Marketplace listings — this list updates automatically, so check back often.</p>
+    <p>Every car we've listed — what's available now, and what we've already sold. Check back often.</p>
   </div>
 </section>
 
@@ -92,7 +99,7 @@
       <div class="stock-grid">
         <template x-for="car in filtered" :key="car.id">
           <div class="car-card">
-            <a class="car-photo" :href="'car.html?slug=' + car.slug">
+            <a class="car-photo" :href="'car.html?slug=' + car.slug" :style="'--bg:url(\'' + car.photos[0] + '\')'">
               <img :src="car.photos[0]" :alt="car.title" loading="lazy">
               <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
               <span class="car-price" x-text="priceLabel(car)"></span>
@@ -156,7 +163,6 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Alex Miley JDM. All Rights Reserved.</span>
-      <span>Built with plain HTML/CSS + Alpine.js</span>
     </div>
   </div>
 </footer>

@@ -454,13 +454,19 @@ h1, h2, h3 {
 .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
 .car-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .car-photo {
-  position: relative; aspect-ratio: 4/3; overflow: hidden;
-  background: repeating-linear-gradient(135deg, #181c24 0 18px, #131620 18px 36px);
+  position: relative; aspect-ratio: 1/1; overflow: hidden;
+  background: #1a1d24;
   display: flex; align-items: center; justify-content: center;
   color: var(--text-mute); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
   text-decoration: none;
 }
-.car-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-photo::before, .car-gallery-slide::before {
+  content: ''; position: absolute; inset: -24px; z-index: 0;
+  background: var(--bg) 50% 8% / cover no-repeat; filter: blur(26px) saturate(.9) brightness(1.04);
+}
+/* Whole photo visible (nothing chopped off); the blurred copy above fills any spare space */
+.car-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
+.car-badge, .car-price { z-index: 2; }
 .car-title-link { text-decoration: none; }
 .car-title-link:hover h3 { color: var(--accent); }
 .car-badge {
@@ -513,12 +519,13 @@ h1, h2, h3 {
 .car-gallery-viewport { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); }
 .car-gallery-track { display: flex; transition: transform .35s ease; }
 .car-gallery-slide {
+  position: relative; overflow: hidden;
   flex: 0 0 100%; aspect-ratio: 4/3;
   display: flex; align-items: center; justify-content: center;
-  background: repeating-linear-gradient(135deg, #181c24 0 18px, #131620 18px 36px);
+  background: #1a1d24;
   color: var(--text-mute); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
 }
-.car-gallery-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-gallery-slide img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
 .car-detail-info h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1; margin: 8px 0 16px; }
 .car-detail-price { font-family: var(--font-head); font-weight: 700; font-size: clamp(26px, 3vw, 34px); color: #fff; margin-bottom: 4px; }
 .finance-estimate { font-size: 13px; color: var(--text-dim); margin-bottom: 16px; }

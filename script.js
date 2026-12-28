@@ -163,6 +163,9 @@ function stockSection(opts = {}) {
       if (this.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
       else if (this.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
       else list.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+      // Live cars always come first (then on hold, then sold) whatever the sort; the sort order applies inside each group.
+      const rank = (c) => (c.status === 'available' ? 0 : c.status === 'on hold' ? 1 : 2);
+      list.sort((a, b) => rank(a) - rank(b));
       return list;
     },
     get filtered() {

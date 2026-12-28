@@ -3,11 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Miley JDM — Quality Used Cars</title>
+<meta name="description" content="Hand-picked Skyline GT-Rs, Supras and JDM icons from the Gold Coast, shipped Australia-wide. Browse current stock and enquire online.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Alex Miley JDM — Quality Used Cars</title>
-<meta name="description" content="PLACEHOLDER — Quality used vehicles, fully inspected, transparent pricing. Replace this copy and branding with your own before launch.">
+<link rel="canonical" href="https://www.alexmileyjdm.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alex Miley JDM">
+<meta property="og:title" content="Alex Miley JDM — Quality Used Cars">
+<meta property="og:description" content="Hand-picked Skyline GT-Rs, Supras and JDM icons from the Gold Coast, shipped Australia-wide. Browse current stock and enquire online.">
+<meta property="og:image" content="https://www.alexmileyjdm.com/assets/site/hero-r32.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +67,7 @@
     <div class="hero-inner">
       <div class="eyebrow">Skyline GT-R · Supra · JDM icons</div>
       <h1>JDM legends,<br><mark>done properly.</mark></h1>
-      <p>Skyline GT-Rs, Supras and the rest of Japan's best — hand-picked, fully complied and ready to drive. Have a look at what's in the yard right now.</p>
+      <p>Skyline GT-Rs, Supras and the rest of Japan's best — hand-picked and sold with the history to back them up. Have a look at what's in the yard right now.</p>
       <div class="cta-row">
         <a href="stock.html" class="btn btn-primary">Browse stock</a>
         <a href="#enquire" class="btn btn-outline">Make an enquiry</a>
@@ -75,7 +82,7 @@
     <div class="spec-grid">
       <div class="spec-card">
         <h3>Skyline GT-R</h3>
-        <p>R32, R33 and R34 — sourced, inspected and sold with the history and paperwork to back them up.</p>
+        <p>R32, R33 and R34 — sourced and sold with the history and paperwork to back them up.</p>
       </div>
       <div class="spec-card">
         <h3>Supra &amp; JDM icons</h3>
@@ -95,7 +102,7 @@
     <div class="section-head">
       <div class="eyebrow">How it works</div>
       <h2>Three steps to your next car</h2>
-      <p>No pressure, no hidden fees — just a straightforward process from enquiry to keys in hand.</p>
+      <p>No pressure — just a straightforward process from enquiry to keys in hand.</p>
     </div>
     <div class="steps-grid">
       <div class="step-card">
@@ -111,7 +118,7 @@
       <div class="step-card">
         <div class="step-num">03</div>
         <h3>Drive away</h3>
-        <p>Complete the paperwork and drive away in your next car, backed by our satisfaction guarantee.</p>
+        <p>Complete the paperwork and drive away in your next car, with the paperwork done properly.</p>
       </div>
     </div>
   </div>
@@ -210,7 +217,7 @@
       <div>
         <div class="eyebrow">For sale now</div>
         <h2>Current stock</h2>
-        <p style="color: var(--text-dim); font-size: 14.5px; margin-top: 12px; max-width: 48ch;">The 6 most recently listed cars, synced straight from Facebook Marketplace. See everything we've got on the full stock page.</p>
+        <p style="color: var(--text-dim); font-size: 14.5px; margin-top: 12px; max-width: 48ch;">The 6 most recently listed cars. See everything we've got on the full stock page.</p>
       </div>
       <a href="stock.html" class="btn btn-primary">View all stock →</a>
     </div>
@@ -227,7 +234,7 @@
       <div class="stock-grid">
         <template x-for="car in filtered" :key="car.id">
           <div class="car-card">
-            <a class="car-photo" :href="'car.html?slug=' + car.slug">
+            <a class="car-photo" :href="'car.html?slug=' + car.slug" :style="'--bg:url(\'' + car.photos[0] + '\')'">
               <img :src="car.photos[0]" :alt="car.title" loading="lazy">
               <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
               <span class="car-price" x-text="priceLabel(car)"></span>
@@ -259,7 +266,7 @@
       <div class="enquire-copy">
         <div class="eyebrow">Get in touch</div>
         <h2>Send an enquiry</h2>
-        <p>Tell us what you're after — or which car on the lot caught your eye — and we'll get back to you, usually within 24 hours.</p>
+        <p>Tell us what you're after — or which car on the lot caught your eye — and we'll get back to you, as soon as we can.</p>
       </div>
 
       <div class="form-card" x-data="enquiryForm">
@@ -372,7 +379,6 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Alex Miley JDM. All Rights Reserved.</span>
-      <span>Built with plain HTML/CSS + Alpine.js</span>
     </div>
   </div>
 </footer>
