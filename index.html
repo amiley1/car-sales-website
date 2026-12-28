@@ -150,18 +150,51 @@
 <section id="social" class="social-feed">
   <div class="wrap">
 
-    <div class="social-block">
-      <div class="social-block-head">
-        <div>
-          <div class="eyebrow">Follow along</div>
-          <h2>Our Instagram</h2>
+    <div class="social-block ig-feature">
+      <div class="ig-copy">
+        <div class="eyebrow">Follow along</div>
+        <h2>Our Instagram</h2>
+        <a class="ig-handle" href="https://www.instagram.com/alexmiley_/" target="_blank" rel="noopener noreferrer" aria-label="@alexmiley_ on Instagram">
+          <span class="ig-handle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 3.4a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Zm0 2.1a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6Zm6.6-2.4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>
+          </span>
+          <span class="ig-handle-text">@alexmiley_</span>
+        </a>
+        <p class="ig-lede">New arrivals, engine-bay walkarounds and the cars we're driving &mdash; straight from the workshop floor, before they hit the stock page.</p>
+        <ul class="ig-points">
+          <li>New cars the moment they land</li>
+          <li>Walkarounds &amp; build breakdowns</li>
+          <li>Sold &amp; delivered, with the stories behind them</li>
+        </ul>
+        <div class="ig-actions">
+          <a href="https://www.instagram.com/alexmiley_/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Follow on Instagram</a>
+          <a href="https://www.instagram.com/alexmiley_/reels/" target="_blank" rel="noopener noreferrer" class="ig-link">Watch more reels &rarr;</a>
         </div>
-        <a href="https://www.instagram.com/alexmiley_/" target="_blank" rel="noopener" class="btn btn-outline">Follow on Instagram →</a>
       </div>
-      <div class="reel-row reel-row-embed">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DazTD-sSv9c/" data-instgrm-version="14" style="background:#12151b; border:1px solid #232830; border-radius:8px; margin:0; max-width:340px; min-width:270px; width:100%;"></blockquote>
+
+      <div class="ig-stage">
+        <div class="ig-phone">
+          <span class="ig-badge"><i aria-hidden="true"></i> Live from Instagram</span>
+          <div class="ig-phone-screen">
+            <iframe class="ig-profile" src="https://www.instagram.com/alexmiley_/embed/" title="Alex Miley (@alexmiley_) on Instagram: profile and latest posts" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
       </div>
-      <script async src="//www.instagram.com/embed.js"></script>
+      <script>
+        (function () {
+          var f = document.querySelector('.ig-profile');
+          if (!f) return;
+          var box = f.parentElement, W = 346, H = 379;
+          function fit() {
+            var k = Math.min(1, box.clientWidth / W);
+            f.style.transform = 'scale(' + k + ')';
+            box.style.height = Math.round(H * k) + 'px';
+          }
+          fit();
+          window.addEventListener('resize', fit);
+          window.addEventListener('load', fit);
+        })();
+      </script>
     </div>
 
     <div class="social-block">
