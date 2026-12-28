@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Reviews &amp; Happy Customers — Alex Miley JDM (DRAFT)</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reviews.css">
+<script src="script.js" defer></script>
+<script>
+document.addEventListener('alpine:init', () => {
+  Alpine.data('handoverGallery', () => ({
+    open: false, i: 0, items: [],
+    init() { this.items = [...this.$root.querySelectorAll('.hc-item')].map(b => ({ src: b.querySelector('img').getAttribute('src'), alt: b.querySelector('img').alt, cap: b.dataset.cap })); },
+    show(n) { this.i = n; this.open = true; document.body.style.overflow = 'hidden'; },
+    close() { this.open = false; document.body.style.overflow = ''; },
+    next() { this.i = (this.i + 1) % this.items.length; },
+    prev() { this.i = (this.i - 1 + this.items.length) % this.items.length; },
+  }));
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+</head>
+<body>
+<div class="draft-bar">Draft page · not published · hidden from Google</div>
+
+<!-- ============================================================ NAV === -->
+<nav class="site-nav" x-data="nav">
+  <div class="wrap">
+    <a href="index.html#top" class="brand">Alex Miley <span>JDM</span></a>
+
+    <div class="nav-links">
+      <a href="stock.html">Stock</a>
+      <a href="registry.html">Registry</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#compliance">Compliance</a>
+      <a href="careers.html">Careers</a>
+    </div>
+    <a href="index.html#enquire" class="btn btn-primary nav-cta-desktop">Enquire now</a>
+
+    <button class="nav-toggle" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" :class="{ 'is-open': open }" x-cloak>
+    <a href="stock.html" @click="open = false">Stock</a>
+    <a href="registry.html" @click="open = false">Registry</a>
+    <a href="reviews.html" @click="open = false">Reviews</a>
+    <a href="index.html#how" @click="open = false">How it works</a>
+    <a href="index.html#gallery" @click="open = false">Gallery</a>
+    <a href="index.html#compliance" @click="open = false">Compliance</a>
+    <a href="careers.html" @click="open = false">Careers</a>
+    <a href="index.html#enquire" @click="open = false">Enquire now</a>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO === -->
+<header class="hc-hero">
+  <div class="wrap">
+    <div class="eyebrow">Reviews &amp; happy customers</div>
+    <h1>Real cars. Real owners. <em>Real handovers.</em></h1>
+    <p class="rev-lede">The best part of the job is the moment the keys change hands. Here are some of the people who've picked up their car from us, and the cars on the way to their new homes.</p>
+    <a class="hc-ratingline" href="reviews.html">
+      <span class="stars" style="--fill: 86%" aria-hidden="true"><i></i></span>
+      <span><strong>4.3</strong> from 145 Facebook Marketplace ratings</span>
+      <span>See the ratings →</span>
+    </a>
+  </div>
+</header>
+
+<div x-data="handoverGallery()" @keydown.escape.window="close()" @keydown.arrow-right.window="open && next()" @keydown.arrow-left.window="open && prev()">
+
+<!-- ========================================================= GALLERY === -->
+<section class="rev-section">
+  <div class="wrap">
+    <div class="rev-head">
+      <div class="eyebrow">Handover day</div>
+      <h2>Happy customers</h2>
+      <p>Tap any photo to see it larger.</p>
+    </div>
+    <div class="hc-grid">
+        <button type="button" class="hc-item" @click="show(0)" data-cap="Black R32 Skyline · keys in hand">
+          <img src="assets/handovers/handover-01.jpg" alt="New owner holding the keys beside a black Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">Black R32 Skyline · keys in hand</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(1)" data-cap="White R32 Skyline · BBS wheels">
+          <img src="assets/handovers/handover-02.jpg" alt="New owner with the key beside a white Nissan Skyline R32 on BBS wheels" loading="lazy">
+          <span class="hc-cap">White R32 Skyline · BBS wheels</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(2)" data-cap="Silver R32 Skyline">
+          <img src="assets/handovers/handover-03.jpg" alt="New owner giving a thumbs up beside a silver Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">Silver R32 Skyline</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(3)" data-cap="Black R32 Skyline">
+          <img src="assets/handovers/handover-04.jpg" alt="New owner standing beside a black Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">Black R32 Skyline</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(4)" data-cap="White R32 Skyline">
+          <img src="assets/handovers/handover-05.jpg" alt="New owner giving a thumbs up behind a white Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">White R32 Skyline</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(5)" data-cap="Black R32 Skyline">
+          <img src="assets/handovers/handover-06.jpg" alt="New owner giving a thumbs up beside a black Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">Black R32 Skyline</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(6)" data-cap="Gunmetal R32 Skyline">
+          <img src="assets/handovers/handover-07.jpg" alt="New owner giving a thumbs up beside a gunmetal Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">Gunmetal R32 Skyline</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(7)" data-cap="Gunmetal R32 Skyline">
+          <img src="assets/handovers/handover-08.jpg" alt="New owner standing beside a gunmetal Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">Gunmetal R32 Skyline</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(8)" data-cap="R32 Skyline · new owner">
+          <img src="assets/handovers/handover-09.jpg" alt="New owner holding the keys in front of a dark Nissan Skyline R32" loading="lazy">
+          <span class="hc-cap">R32 Skyline · new owner</span>
+        </button>
+        <button type="button" class="hc-item" @click="show(9)" data-cap="Black Nissan 180SX">
+          <img src="assets/handovers/handover-10.jpg" alt="New owner giving a thumbs up beside a black Nissan 180SX in the rain" loading="lazy">
+          <span class="hc-cap">Black Nissan 180SX</span>
+        </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= DELIVERY === -->
+<section class="rev-section alt">
+  <div class="wrap hc-ship">
+    <div class="hc-ship-pics">
+          <button type="button" class="hc-item" @click="show(10)" data-cap="White R32 loaded for interstate delivery">
+            <img src="assets/handovers/delivery-01.jpg" alt="A white Nissan Skyline R32 loaded on an enclosed car transporter" loading="lazy">
+            <span class="hc-cap">White R32 loaded for interstate delivery</span>
+          </button>
+          <button type="button" class="hc-item" @click="show(11)" data-cap="Secured for the trip">
+            <img src="assets/handovers/delivery-02.jpg" alt="A white Nissan Skyline R32 secured inside an open-sided transport truck" loading="lazy">
+            <span class="hc-cap">Secured for the trip</span>
+          </button>
+    </div>
+    <div>
+      <div class="eyebrow">Buying from interstate?</div>
+      <h2>We deliver Australia-wide</h2>
+      <p>You don't have to be on the Gold Coast to buy a car from us. We ship cars right across the country by enclosed transport, so you can buy with confidence from anywhere.</p>
+      <ul>
+        <li>Walk-around videos and underside photos before you commit</li>
+        <li>Pre-purchase inspections welcome</li>
+        <li>Finance can be arranged</li>
+      </ul>
+      <div class="rev-hero-actions">
+        <a href="stock.html" class="btn btn-primary">Browse current stock</a>
+        <a href="index.html#enquire" class="btn btn-outline">Ask about delivery</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== LIGHTBOX === -->
+<div class="lb" x-show="open" x-cloak x-transition.opacity @click.self="close()" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-x" @click="close()" aria-label="Close">&times;</button>
+  <button type="button" class="lb-p" @click="prev()" aria-label="Previous photo">&lsaquo;</button>
+  <figure>
+    <img :src="items[i] && items[i].src" :alt="items[i] && items[i].alt">
+    <figcaption x-text="items[i] && items[i].cap"></figcaption>
+  </figure>
+  <button type="button" class="lb-n" @click="next()" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+</div>
+
+<section class="rev-cta">
+  <div class="wrap">
+    <div class="eyebrow">Your turn</div>
+    <h2>Be the next happy customer</h2>
+    <p>See what's available now, or tell us what you're after and we'll keep an eye out for it.</p>
+    <div class="rev-hero-actions">
+      <a href="stock.html" class="btn btn-primary">Browse current stock</a>
+      <a href="index.html#enquire" class="btn btn-outline">Make an enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== FOOTER === -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html#top" class="brand">Alex Miley <span>JDM</span></a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/alexmiley_/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 3.4a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Zm0 2a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8Zm6.6-2.3a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@alexdmiley" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7c-.24-.87-.92-1.55-1.79-1.79C18.3 5 12 5 12 5s-6.3 0-7.81.51a2.44 2.44 0 0 0-1.79 1.79C2 8.8 2 12 2 12s0 3.2.4 4.7c.24.87.92 1.55 1.79 1.79C5.7 19 12 19 12 19s6.3 0 7.81-.51a2.44 2.44 0 0 0 1.79-1.79C22 15.2 22 12 22 12Zm-12 3V9l5.2 3-5.2 3Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>— Explore</h4>
+        <a href="stock.html">Current stock</a>
+        <a href="registry.html">GT-R Registry</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#compliance">Compliance</a>
+        <a href="careers.html">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>— Contact</h4>
+        <a href="mailto:alexdmiley@gmail.com">alexdmiley@gmail.com</a>
+        <span>By appointment · AU</span>
+      </div>
+      <div class="footer-col">
+        <h4>— Policies</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alex Miley JDM. All Rights Reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
