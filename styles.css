@@ -187,15 +187,18 @@ h1, h2, h3 {
 .hero .eyebrow { margin-bottom: 18px; }
 .hero h1 {
   font-size: clamp(44px, 7.6vw, 92px);
-  line-height: .9;
+  line-height: .95;
   letter-spacing: .004em;
 }
+/* The blue highlight is its own block with a fixed line height, so it can
+   never grow upward over the "JDM legends," line above it. */
 .hero h1 mark {
+  display: inline-block;
+  margin-top: .12em;
+  line-height: 1;
   background: var(--accent);
   color: var(--accent-contrast);
-  padding: 0 .16em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  padding: .04em .16em .02em;
 }
 .hero p {
   font-size: clamp(15px, 1.5vw, 17.5px);
