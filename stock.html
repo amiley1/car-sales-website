@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Allow-list: add any new embed, script, font or outside service here, or the browser will block it -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://registry.ztune.com.au; frame-src https://www.instagram.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Skyline GT-R &amp; JDM Cars for Sale — Alex Miley JDM Stock</title>
 <meta name="description" content="Alex Miley JDM&#x27;s current stock: Nissan Skyline GT-R and other Japanese performance cars for sale on the Gold Coast, with photos, prices and sold cars.">
@@ -25,7 +27,7 @@
 <!-- Component logic + Web3Forms (see script.js) -->
 <script src="script.js?v=66433a2c" defer></script>
 <!-- Alpine.js (interactivity) -->
-<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" integrity="sha384-l8f0VcPi/M1iHPv8egOnY/15TDwqgbOR1anMIJWvU6nLRgZVLTLSaNqi/TOoT5Fh" crossorigin="anonymous" defer></script>
 </head>
 <body>
 
