@@ -99,8 +99,8 @@
       <div class="stock-grid">
         <template x-for="car in filtered" :key="car.id">
           <div class="car-card">
-            <a class="car-photo" :href="'/cars/' + car.slug + '/'" :style="'--bg:url(\'' + car.photos[0] + '\')'">
-              <img :src="car.photos[0]" :alt="car.title" loading="lazy">
+            <a class="car-photo" :href="'/cars/' + car.slug + '/'">
+              <img :src="car.photos[0]" :alt="car.title" loading="lazy" @load="$el.parentElement.style.setProperty('--bg', 'url(\'' + $el.currentSrc + '\')')">
               <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
               <span class="car-price" x-text="priceLabel(car)"></span>
             </a>

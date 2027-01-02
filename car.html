@@ -84,7 +84,7 @@
               <div class="car-gallery-viewport">
                 <div class="car-gallery-track" :style="`transform: translateX(-${photoIndex * 100}%)`">
                   <template x-for="(photo, i) in photos" :key="i">
-                    <div class="car-gallery-slide" :style="'--bg:url(\'' + photo + '\')'"><img :src="photo" :alt="car.title + ' photo ' + (i + 1)" loading="lazy"></div>
+                    <div class="car-gallery-slide"><img :src="photo" :alt="car.title + ' photo ' + (i + 1)" loading="lazy" @load="$el.parentElement.style.setProperty('--bg', 'url(\'' + $el.currentSrc + '\')')"></div>
                   </template>
                 </div>
                 <span class="car-badge" :class="badgeClass()" x-text="car.status" style="top: 14px; left: 14px;"></span>
