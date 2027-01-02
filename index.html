@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Allow-list: add any new embed, script, font or outside service here, or the browser will block it -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://registry.ztune.com.au; frame-src https://www.instagram.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://api.web3forms.com https://registry.ztune.com.au; frame-src https://www.instagram.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alex Miley JDM — Skyline GT-R &amp; JDM Cars for Sale, Gold Coast</title>
 <meta name="description" content="Alex Miley JDM sells Nissan Skyline GT-Rs and Japanese performance cars on the Gold Coast, with shipping Australia-wide. See current stock and reviews.">
@@ -22,10 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=f7e31566">
+<link rel="stylesheet" href="styles.css?v=85a0c7ad">
 
 <!-- Component logic + Web3Forms (see script.js) -->
-<script src="script.js?v=66433a2c" defer></script>
+<script src="script.js?v=b79a630d" defer></script>
 <!-- Alpine.js (interactivity) -->
 <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" integrity="sha384-l8f0VcPi/M1iHPv8egOnY/15TDwqgbOR1anMIJWvU6nLRgZVLTLSaNqi/TOoT5Fh" crossorigin="anonymous" defer></script>
 <script type="application/ld+json">
@@ -324,19 +324,54 @@
       </script>
     </div>
 
-    <div class="social-block">
+    <div class="social-block yt">
       <div class="social-block-head">
         <div>
-          <div class="eyebrow">Watch the builds</div>
-          <h2>Latest on YouTube</h2>
+          <div class="eyebrow">Alex Miley Reviews on YouTube</div>
+          <h2>Watch the builds</h2>
         </div>
         <a href="https://www.youtube.com/@alexdmiley" target="_blank" rel="noopener" class="btn btn-outline">Subscribe on YouTube →</a>
       </div>
-      <div class="video-row video-row-embed">
-        <div class="video-embed">
-          <iframe loading="lazy" src="https://www.youtube.com/embed/Y0avLS_ldRw" title="Nismo 270R - The Rarest Nissan that I'll ever own | Alex Miley Reviews" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+
+      <div class="yt-feat">
+          <button type="button" class="yt-v" data-n="0" data-yt="Y0avLS_ldRw" data-title="Nismo 270R: the rarest Nissan I'll ever own">
+            <span class="yt-pic"><img src="https://i.ytimg.com/vi/Y0avLS_ldRw/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="yt-cap"><b>Nismo 270R: the rarest Nissan I'll ever own</b><small>Full video &middot; 10:49</small></span>
+          </button>
+          <button type="button" class="yt-v" data-n="1" data-yt="X5HIev0J5KQ" data-title="Drift Matsuri 2023, Queensland Raceway, feat. Mad Mike" hidden>
+            <span class="yt-pic"><img src="https://i.ytimg.com/vi/X5HIev0J5KQ/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="yt-cap"><b>Drift Matsuri 2023, Queensland Raceway, feat. Mad Mike</b><small>Full video &middot; 19:36</small></span>
+          </button>
+      </div>
+      <div class="yt-tabs" role="group" aria-label="Choose a full video">
+          <button type="button" data-pick="0" aria-pressed="true"><img src="https://i.ytimg.com/vi/Y0avLS_ldRw/mqdefault.jpg" alt="" loading="lazy"><span>Nismo 270R: the rarest Nissan I'll ever own</span></button>
+          <button type="button" data-pick="1" aria-pressed="false"><img src="https://i.ytimg.com/vi/X5HIev0J5KQ/mqdefault.jpg" alt="" loading="lazy"><span>Drift Matsuri 2023, Queensland Raceway, feat. Mad Mike</span></button>
+      </div>
+
+      <div class="yt-rail-head">
+        <h3>Shorts from the workshop</h3>
+        <div class="yt-arrows">
+          <button type="button" data-scroll="-1" aria-label="Scroll Shorts back">&lsaquo;</button>
+          <button type="button" data-scroll="1" aria-label="Scroll Shorts forward">&rsaquo;</button>
         </div>
       </div>
+      <div class="yt-rail">
+          <button type="button" class="yt-s" data-yt="p82wgFriHxs" data-title="Built HKS 2.8L RB. What power is she making?" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/p82wgFriHxs/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/p82wgFriHxs/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">Built HKS 2.8L RB. What power is she making?</span></button>
+          <button type="button" class="yt-s" data-yt="NBSzrasaWfI" data-title="My sale-ready process" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/NBSzrasaWfI/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/NBSzrasaWfI/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">My sale-ready process</span></button>
+          <button type="button" class="yt-s" data-yt="q48qkdTQ_DA" data-title="More fun with Japanese auctions" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/q48qkdTQ_DA/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/q48qkdTQ_DA/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">More fun with Japanese auctions</span></button>
+          <button type="button" class="yt-s" data-yt="X2uIedaG-q8" data-title="R32 vs R34: which are you taking?" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/X2uIedaG-q8/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/X2uIedaG-q8/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">R32 vs R34: which are you taking?</span></button>
+          <button type="button" class="yt-s" data-yt="nYOAXPjrsWw" data-title="Who knew the N1 GT-R existed?" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/nYOAXPjrsWw/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/nYOAXPjrsWw/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">Who knew the N1 GT-R existed?</span></button>
+          <button type="button" class="yt-s" data-yt="zvzkBiOhN0A" data-title="Gunmetal grey is king" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/zvzkBiOhN0A/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/zvzkBiOhN0A/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">Gunmetal grey is king</span></button>
+          <button type="button" class="yt-s" data-yt="UFD9XfqRYKI" data-title="Auction car arrives with a motor tick" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/UFD9XfqRYKI/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/UFD9XfqRYKI/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">Auction car arrives with a motor tick</span></button>
+          <button type="button" class="yt-s" data-yt="ncOIkGwQIys" data-title="So what does it actually do?" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/ncOIkGwQIys/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ncOIkGwQIys/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">So what does it actually do?</span></button>
+          <button type="button" class="yt-s" data-yt="RJJOUsna5eM" data-title="Do you know any other GT-R differences?" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/RJJOUsna5eM/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/RJJOUsna5eM/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">Do you know any other GT-R differences?</span></button>
+          <button type="button" class="yt-s" data-yt="naF8iqTbNns" data-title="Nicest 180SX I've driven" data-short="1"><span class="yt-th"><img src="https://i.ytimg.com/vi/naF8iqTbNns/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/naF8iqTbNns/hqdefault.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="yt-st">Nicest 180SX I've driven</span></button>
+      </div>
+
+      <dialog class="yt-player" aria-label="Video player">
+        <button type="button" class="yt-close">Close &#10005;</button>
+        <div class="yt-frame"></div>
+      </dialog>
     </div>
 
   </div>

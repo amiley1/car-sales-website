@@ -486,3 +486,38 @@ function addContactButtons() {
   });
 }
 addContactButtons(); // this script is deferred, so the page is already there
+
+// Home page videos: nothing from the YouTube player loads until someone presses play
+function setupVideos() {
+  const root = document.querySelector('.yt');
+  if (!root) return;
+  const player = root.querySelector('.yt-player');
+  const frame = root.querySelector('.yt-frame');
+  root.addEventListener('click', (e) => {
+    const video = e.target.closest('[data-yt]');
+    const pick = e.target.closest('[data-pick]');
+    const arrow = e.target.closest('[data-scroll]');
+    if (video) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + video.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.title = video.dataset.title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      player.classList.toggle('is-tall', !!video.dataset.short);
+      frame.replaceChildren(f);
+      player.showModal();
+    } else if (pick) {
+      root.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', b === pick));
+      root.querySelectorAll('.yt-v').forEach((v) => { v.hidden = v.dataset.n !== pick.dataset.pick; });
+    } else if (arrow) {
+      const rail = root.querySelector('.yt-rail');
+      rail.scrollBy({ left: Number(arrow.dataset.scroll) * rail.clientWidth * 0.8, behavior: 'smooth' });
+    } else if (e.target === player || e.target.closest('.yt-close')) {
+      player.close();
+    }
+  });
+  // stops the sound however the pop-up is closed (button, outside click or Esc)
+  player.addEventListener('close', () => frame.replaceChildren());
+}
+setupVideos();
