@@ -61,7 +61,7 @@
   </div>
 </nav>
 
-<div x-data="carDetail">
+<div x-data="carDetail" @keydown.escape.window="close()" @keydown.arrow-right.window="step(1)" @keydown.arrow-left.window="step(-1)">
 
   <template x-if="loading">
     <div class="car-detail-loading">Loading…</div>
@@ -76,96 +76,190 @@
 
   <template x-if="!loading && car">
     <div>
-      <!-- ==================================================== DETAIL === -->
-      <section class="car-detail">
-        <div class="wrap">
-          <a href="stock" class="back-link">← Back to all stock</a>
-
-          <div class="car-detail-grid">
-            <div class="car-gallery">
-              <div class="car-gallery-viewport">
-                <div class="car-gallery-track" :style="`transform: translateX(-${photoIndex * 100}%)`">
-                  <template x-for="(photo, i) in photos" :key="i">
-                    <div class="car-gallery-slide"><img :src="photo" :alt="car.title + ' photo ' + (i + 1)" loading="lazy" @load="framePhoto($el)"></div>
-                  </template>
-                </div>
-                <span class="car-badge" :class="badgeClass()" x-text="car.status" style="top: 14px; left: 14px;"></span>
-              </div>
-              <template x-if="photos.length > 1">
-                <div>
-                  <button class="carousel-arrow prev" @click="prevPhoto" aria-label="Previous photo">‹</button>
-                  <button class="carousel-arrow next" @click="nextPhoto" aria-label="Next photo">›</button>
-                  <div class="carousel-dots">
-                    <template x-for="(photo, i) in photos" :key="i">
-                      <button :class="{ 'is-active': i === photoIndex }" @click="goToPhoto(i)" :aria-label="'Go to photo ' + (i + 1)"></button>
-                    </template>
-                  </div>
-                </div>
-              </template>
-            </div>
-
-            <div class="car-detail-info">
-              <div class="eyebrow" x-text="car.type"></div>
-              <h1 x-text="car.title"></h1>
-              <div class="car-detail-price" x-text="priceLabel()"></div>
-              <template x-if="car.status !== 'sold'">
-                <p class="price-note" style="margin: -4px 0 14px; font-size: 13px; color: var(--text-dim); line-height: 1.5;">Price includes GST. On-road costs (such as registration, stamp duty and transfer fees) are not included. Some photos have had the background or lighting tidied. <a href="terms" style="color: var(--accent); text-decoration: underline;">Your warranty and cooling-off rights</a></p>
-              </template>
-              <template x-if="car.status !== 'sold'">
-                <div class="finance-box">
-                  <strong class="finance-title">Finance</strong>
-                  <p>Finance may be available through a licensed third-party provider. Ask us and, with your consent, we'll introduce you. Approval is subject to the provider's lending criteria, and fees and charges apply. We're not a credit provider and don't give credit advice.</p>
-                  <p class="finance-disclosure">We may receive a commission or other benefit from the provider if you take out finance through our introduction.</p>
-                  <button type="button" class="btn btn-outline" @click="enquire(true)">Ask about finance</button>
-                </div>
-              </template>
-              <div class="car-tags">
-                <span x-text="car.year"></span>
-                <span x-text="car.odometer"></span>
-                <span x-text="car.transmission"></span>
-                <span x-text="car.fuel"></span>
-              </div>
-              <div class="car-meta" x-text="car.location" style="margin: 14px 0 20px;"></div>
-
-              <template x-if="car.features && car.features.length">
-                <div class="feature-chips">
-                  <template x-for="(f, i) in car.features" :key="i">
-                    <span class="feature-chip" x-text="f"></span>
-                  </template>
-                </div>
-              </template>
-
-              <button class="btn btn-primary" style="width: 100%;" @click="enquire">Enquire about this car</button>
-            </div>
-          </div>
-
-          <div class="car-spec-table">
-            <h2>Specifications</h2>
-            <div class="spec-grid">
-              <div class="spec-row"><span>Make</span><strong x-text="car.make"></strong></div>
-              <div class="spec-row"><span>Model</span><strong x-text="car.model"></strong></div>
-              <div class="spec-row"><span>Chassis Code</span><strong x-text="car.chassisCode"></strong></div>
-              <div class="spec-row"><span>Year</span><strong x-text="car.year"></strong></div>
-              <div class="spec-row"><span>Colour</span><strong x-text="car.colour"></strong></div>
-              <div class="spec-row"><span>Engine</span><strong x-text="car.engine"></strong></div>
-              <div class="spec-row"><span>Drivetrain</span><strong x-text="car.drivetrain"></strong></div>
-              <div class="spec-row"><span>Transmission</span><strong x-text="car.transmission"></strong></div>
-              <div class="spec-row"><span>Condition</span><strong x-text="car.condition"></strong></div>
-              <div class="spec-row"><span>Odometer</span><strong x-text="car.odometer"></strong></div>
-              <div class="spec-row"><span>Fuel Type</span><strong x-text="car.fuel"></strong></div>
-              <div class="spec-row"><span>Doors</span><strong x-text="car.doors"></strong></div>
-            </div>
-          </div>
-
-          <div class="car-detail-description">
-            <h2>Description</h2>
-            <template x-for="(para, i) in descriptionParagraphs" :key="i">
-              <p x-text="para"></p>
+      <!-- ==================================================== PHOTOS === -->
+      <section class="pd-b">
+        <div class="pd-row" :style="`--r0:${ratio(0)}`" :class="{ stack: stacked, few: photos.length < 3 }">
+          <template x-for="(photo, i) in photos.slice(0, 3)" :key="photo">
+            <button type="button" class="pd-tile" :style="`--r:${ratio(i)}`" @click="open(i)" :aria-label="'Open photo ' + (i + 1)">
+              <img :src="photo" :alt="car.title + ' photo ' + (i + 1)" @load="measure(i, $el)">
+              <span class="pd-count" x-show="i === 2" x-text="'View all ' + photos.length + ' photos'"></span>
+            </button>
+          </template>
+        </div>
+        <div class="pd-strip">
+          <div class="pd-track" @scroll.debounce.50ms="onScroll($el)">
+            <template x-for="(photo, i) in photos" :key="photo">
+              <button type="button" class="car-gallery-slide" @click="open(i)"><img :src="photo" :alt="car.title + ' photo ' + (i + 1)" loading="lazy" @load="framePhoto($el)"></button>
             </template>
-            <p class="state-note" style="margin-top: 18px; font-size: 13.5px; color: var(--text-dim);">Each state has its own legal rules for registration and compliance. Please contact us for further information.</p>
+          </div>
+          <span class="pd-count" x-text="(slide + 1) + ' / ' + photos.length"></span>
+        </div>
+
+        <!-- Price bar: stays under the top menu while scrolling -->
+        <div class="pd-bar">
+          <div class="wrap">
+            <div>
+              <div class="pd-eyebrow"><span class="eyebrow" x-text="car.type"></span><span class="pd-status" :class="badgeClass()" x-text="car.status"></span></div>
+              <h1 x-text="car.title"></h1>
+            </div>
+            <div class="pd-buy">
+              <div class="pd-price" x-text="priceLabel()"></div>
+              <button type="button" class="btn btn-primary" @click="enquire()">Enquire about this car</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================== DETAIL === -->
+        <div class="pd">
+          <div class="wrap">
+            <a href="stock" class="back-link">← Back to all stock</a>
+            <p class="pd-lead" x-text="car.blurb"></p>
+            <template x-if="car.status !== 'sold'">
+              <p class="pd-note">Price includes GST. On-road costs (such as registration, stamp duty and transfer fees) are not included. Some photos have had the background or lighting tidied. <a href="terms">Your warranty and cooling-off rights</a></p>
+            </template>
+            <div class="pd-facts">
+              <template x-for="f in facts" :key="f[0]"><div><span x-text="f[0]"></span><strong x-text="f[1]"></strong></div></template>
+            </div>
+
+            <div class="pd-split" x-show="car.features && car.features.length">
+              <h2>Highlights</h2>
+              <div><ul class="pd-high"><template x-for="f in car.features" :key="f"><li x-text="f"></li></template></ul></div>
+            </div>
+
+            <div class="pd-split">
+              <h2>About this car</h2>
+              <div>
+                <div class="pd-story" :class="{ clamp: long && !more }" x-init="$nextTick(() => long = $el.scrollHeight > 500)">
+                  <template x-for="(b, i) in story" :key="i">
+                    <div>
+                      <template x-if="b.t === 'p'"><p x-text="b.text"></p></template>
+                      <template x-if="b.t === 'h'"><h3 x-text="b.text"></h3></template>
+                      <template x-if="b.t === 'ul'"><ul><template x-for="(line, j) in b.items" :key="j"><li x-text="line"></li></template></ul></template>
+                    </div>
+                  </template>
+                </div>
+                <button type="button" class="pd-textbtn" x-show="long" @click="more = !more" x-text="more ? 'Show less' : 'Read the full description'"></button>
+                <p class="pd-state">Each state has its own legal rules for registration and compliance. Please contact us for further information.</p>
+              </div>
+            </div>
+
+            <div class="pd-split">
+              <h2>Specifications</h2>
+              <div><dl class="pd-specs"><template x-for="r in specs" :key="r[0]"><div><dt x-text="r[0]"></dt><dd x-text="r[1]"></dd></div></template></dl></div>
+            </div>
+
+            <div class="pd-split">
+              <h2>Viewing &amp; shipping</h2>
+              <div><ul class="pd-assure"><li>Viewing by appointment, Gold Coast</li><li>Shipping Australia-wide and overseas, quoted per car</li></ul></div>
+            </div>
           </div>
         </div>
       </section>
+
+      <section class="pd-more" x-show="others.length">
+        <div class="wrap">
+          <h2>More in stock</h2>
+          <p class="pd-note pd-more-note">All prices include GST. On-road costs (such as registration, stamp duty and transfer fees) are not included.</p>
+          <div class="pd-cards">
+            <template x-for="c in others" :key="c.slug">
+              <a class="pd-card" :href="'cars/' + c.slug + '/'">
+                <div class="car-photo"><img :src="c.photos[0]" :alt="c.title" loading="lazy" @load="framePhoto($el)"></div>
+                <div class="pd-card-body"><h3 x-text="c.title"></h3><strong x-text="'$' + c.price.toLocaleString('en-AU')"></strong></div>
+              </a>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <!-- Finance sits last, with its disclosures -->
+      <template x-if="car.status !== 'sold'">
+        <section class="pd-fin">
+          <div class="wrap">
+            <div>
+              <h3>Finance</h3>
+              <p>Finance may be available through a licensed third-party provider. Ask us and, with your consent, we'll introduce you. Approval is subject to the provider's lending criteria, and fees and charges apply. We're not a credit provider and don't give credit advice.</p>
+              <p>We may receive a commission or other benefit from the provider if you take out finance through our introduction.</p>
+            </div>
+            <button type="button" class="btn btn-outline" @click="enquire(true)">Ask about finance</button>
+          </div>
+        </section>
+      </template>
+
+      <div class="pd-mbar">
+        <div class="pd-price" x-text="priceLabel()"></div>
+        <button type="button" class="btn btn-primary" @click="enquire()">Enquire</button>
+      </div>
+
+      <!-- ============================================ PHOTO VIEWER === -->
+      <template x-if="viewer >= 0">
+        <div class="pd-viewer" @click.self="close()" @touchstart.passive="touchX = $event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)">
+          <img :src="photos[viewer]" :alt="car.title + ' photo ' + (viewer + 1)">
+          <button type="button" class="x" @click="close()" aria-label="Close">×</button>
+          <button type="button" class="l" @click="step(-1)" aria-label="Previous photo">‹</button>
+          <button type="button" class="r" @click="step(1)" aria-label="Next photo">›</button>
+          <span x-text="(viewer + 1) + ' of ' + photos.length"></span>
+        </div>
+      </template>
+
+      <!-- ======================================== ENQUIRY POP-UP === -->
+      <dialog class="pd-dialog" x-data="enquiryForm" aria-labelledby="pd-dialog-title"
+              @open-enquiry.window="reset(); $nextTick(() => $root.showModal())" @mousedown.self="backdrop($event)">
+        <div class="pd-dialog-body">
+          <div class="pd-dialog-head">
+            <div>
+              <h2 id="pd-dialog-title">Enquire about this car</h2>
+              <p x-text="car.title + ' · ' + priceLabel()"></p>
+            </div>
+            <button type="button" class="pd-x" @click="$root.close()" aria-label="Close">×</button>
+          </div>
+          <template x-if="!submitted">
+            <form @submit.prevent="submit">
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+              <input type="hidden" name="car" :value="car.title">
+              <input type="hidden" name="page" :value="location.href">
+              <div class="field">
+                <label for="enq-name">Your name</label>
+                <input id="enq-name" name="name" x-model="name" placeholder="Full name" autocomplete="name" required autofocus>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="enq-contact">Phone or email</label>
+                  <input id="enq-contact" name="contact" placeholder="Phone / email" required>
+                </div>
+                <div class="field">
+                  <label for="enq-state">Your state</label>
+                  <select id="enq-state" name="state">
+                    <option value="">Select…</option>
+                    <option>NSW</option><option>VIC</option><option>QLD</option><option>SA</option>
+                    <option>WA</option><option>TAS</option><option>ACT</option><option>NT</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="enq-message">Message</label>
+                <textarea id="enq-message" name="message" rows="3" x-model="$store.enquiry.message"></textarea>
+              </div>
+              <label class="form-consent">
+                <input type="checkbox" name="finance_consent" value="Yes: pass my details to a finance provider">
+                <span>Optional: I'm interested in finance. You may pass my name, contact details and what I want to finance to a licensed finance provider. I understand you may be paid a commission.</span>
+              </label>
+              <p class="form-note">We use your details to answer your enquiry. See our <a href="privacy" target="_blank">Privacy Policy</a>.</p>
+              <template x-if="error">
+                <div class="form-error">We couldn't send that. Please email us at <a href="mailto:alexdmiley@gmail.com">alexdmiley@gmail.com</a> instead.</div>
+              </template>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" :disabled="submitting" x-text="submitting ? 'Sending…' : 'Send enquiry'"></button>
+            </form>
+          </template>
+          <template x-if="submitted">
+            <div class="success-block">
+              <div class="success-tag">✓ Enquiry received</div>
+              <h3>Thanks, <span x-text="name ? name.split(' ')[0] : 'there'"></span>.</h3>
+              <p>We've got your details and will be in touch soon.</p>
+              <button type="button" class="btn btn-outline" @click="$root.close()">Back to the car</button>
+            </div>
+          </template>
+        </div>
+      </dialog>
     </div>
   </template>
 </div>

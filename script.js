@@ -240,7 +240,13 @@ function carDetail() {
     car: null,
     loading: true,
     notFound: false,
-    photoIndex: 0,
+    others: [],   // "More in stock" cards
+    ratios: {},   // width / height of the first three photos
+    viewer: -1,   // photo open full screen, -1 = closed
+    slide: 0,     // photo showing in the phone carousel
+    touchX: 0,
+    long: false,  // description is long enough to collapse
+    more: false,
     async init() {
       // Generated pages (/cars/<slug>/) carry their slug on <body>. Old car?slug=... links still work
       // and are forwarded to the clean URL when that page exists.
@@ -257,22 +263,70 @@ function carDetail() {
         const cars = await res.json();
         this.car = cars.find((c) => c.slug === slug) || null;
         if (!this.car) this.notFound = true;
+        this.others = cars.filter((c) => c.status === 'available' && c.slug !== slug)
+          .sort((a, b) => new Date(b.posted) - new Date(a.posted)).slice(0, 3);
       } catch (e) {
         console.error('Failed to load stock.json', e);
         this.notFound = true;
       } finally {
         this.loading = false;
       }
+      // The price bar sticks just under the top menu, whatever height that is.
+      const nav = document.querySelector('.site-nav');
+      const setNavHeight = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+      setNavHeight();
+      window.addEventListener('resize', setNavHeight);
+      // "Enquire" in the top menu and footer opens the form here instead of leaving the page.
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href="/#enquire"]');
+        if (link && this.car) { e.preventDefault(); this.enquire(); }
+      });
     },
     get photos() {
       return this.car && this.car.photos && this.car.photos.length ? this.car.photos : ['placeholder'];
     },
-    get descriptionParagraphs() {
-      return this.car && this.car.full_description ? this.car.full_description.split('\n').filter((p) => p.trim()) : [];
+    measure(i, img) { this.ratios[i] = img.naturalWidth / img.naturalHeight; },
+    ratio(i) { return this.ratios[i] || 0.727; },
+    // Three landscape photos are shown as one large and two small.
+    get stacked() { return this.photos.length >= 3 && [0, 1, 2].every((i) => this.ratio(i) > 1.2); },
+    onScroll(el) { this.slide = Math.round(el.scrollLeft / el.clientWidth); },
+    open(i) { this.viewer = i; document.body.style.overflow = 'hidden'; },
+    close() { if (this.viewer >= 0) { this.viewer = -1; document.body.style.overflow = ''; } },
+    step(d) { if (this.viewer >= 0) this.viewer = (this.viewer + d + this.photos.length) % this.photos.length; },
+    swipe(x) { const d = x - this.touchX; if (Math.abs(d) > 40) this.step(d < 0 ? 1 : -1); },
+    get facts() {
+      const c = this.car;
+      return [['Year', c.year], ['Kilometres', c.odometer], ['Gearbox', c.transmission], ['Drive', (c.drivetrain || '').split('(')[0].trim()]].filter((r) => r[1]);
     },
-    nextPhoto() { this.photoIndex = (this.photoIndex + 1) % this.photos.length; },
-    prevPhoto() { this.photoIndex = (this.photoIndex - 1 + this.photos.length) % this.photos.length; },
-    goToPhoto(i) { this.photoIndex = i; },
+    get specs() {
+      const c = this.car;
+      return [['Make', c.make], ['Model', c.model], ['Chassis code', c.chassisCode], ['Engine', c.engine], ['Colour', c.colour],
+        ['Drivetrain', c.drivetrain], ['Condition', c.condition], ['Fuel', c.fuel], ['Doors', c.doors], ['Location', c.location]].filter((r) => r[1]);
+    },
+    // Lays the listing text out as paragraphs, lists and sub-headings.
+    get story() {
+      const words = (s) => String(s).toLowerCase().replace(/-/g, '').match(/[a-z0-9]+/g) || [];
+      const finance = /\bfinance available( if required)?\b\.?/i;
+      // "Finance available" is covered by the finance panel (with its disclosure) at the foot of the page.
+      const lines = (this.car.full_description || '').split('\n').map((line) => {
+        const l = line.trim();
+        return finance.test(l) ? l.replace(finance, '').replace(/^[\s.,–-]+/, '').replace(/[\s,–-]+$/, '') : l;
+      }).filter((l) => /[a-z0-9]/i.test(l));
+      // Skip a first line that only repeats the heading.
+      const title = new Set(words(this.car.title));
+      if (lines[0] && words(lines[0]).every((w) => title.has(w))) lines.shift();
+      const blocks = [];
+      for (const l of lines) {
+        const last = blocks[blocks.length - 1];
+        const bullet = /^[-•]\s*/.test(l);
+        const text = l.replace(/^[-•]\s*/, '');
+        if (/:$/.test(text) && text.length < 80) blocks.push({ t: 'h', text: text.replace(/:$/, '') });
+        else if (bullet || (text.length <= 70 && !/[.!?]$/.test(text))) {
+          if (last && last.t === 'ul') last.items.push(text); else blocks.push({ t: 'ul', items: [text] });
+        } else blocks.push({ t: 'p', text });
+      }
+      return blocks;
+    },
     priceLabel() {
       const price = '$' + this.car.price.toLocaleString('en-AU');
       return this.car.status === 'sold' ? ('Sold · ' + price) : price;
@@ -280,8 +334,14 @@ function carDetail() {
     badgeClass() {
       return this.car.status === 'available' ? 'available' : this.car.status === 'on hold' ? 'on-hold' : 'sold';
     },
+    // Opens the enquiry pop-up on this page.
     enquire(finance) {
-      window.location.href = '/?car=' + encodeURIComponent(this.car.title) + (finance === true ? '&finance=1' : '') + '#enquire';
+      const prefill = 'I’m interested in the ' + this.car.title + '.';
+      const withFinance = prefill + ' I’d like to ask about finance.';
+      const store = Alpine.store('enquiry');
+      // Keep anything the visitor has typed themselves.
+      if (!store.message || store.message === prefill || store.message === withFinance) store.message = finance ? withFinance : prefill;
+      window.dispatchEvent(new CustomEvent('open-enquiry'));
     },
   };
 }
@@ -303,7 +363,9 @@ function enquiryForm() {
       this.submitting = true;
       this.error = false;
       try {
-        if (await sendForm(e.target, 'New enquiry from alexmileyjdm.com')) this.submitted = true;
+        const car = e.target.querySelector('[name=car]'); // set on car pages
+        const subject = car ? 'Enquiry: ' + car.value : 'New enquiry from alexmileyjdm.com';
+        if (await sendForm(e.target, subject)) this.submitted = true;
         else this.error = true;
       } catch (err) {
         this.error = true;
@@ -311,8 +373,14 @@ function enquiryForm() {
         this.submitting = false;
       }
     },
+    // Car pages: close the pop-up on a click outside it (not on its own scrollbar).
+    backdrop(e) {
+      const r = this.$root.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.$root.close();
+    },
     reset() {
       this.submitted = false;
+      this.error = false;
     },
   };
 }
@@ -382,10 +450,10 @@ const PHONE_INTL = '61466666555'; // +61 is Australia; the leading 0 is dropped
 
 // On a car page the WhatsApp message already names the car and links to it.
 function whatsappLink() {
-  const car = document.querySelector('.car-detail-info h1')?.textContent.trim();
+  const car = document.querySelector('.pd-bar h1')?.textContent.trim();
   let text = "Hi Alex, I'm getting in touch from your website.";
   if (car) {
-    const sold = document.querySelector('.car-gallery .car-badge')?.textContent.trim().toLowerCase() === 'sold';
+    const sold = document.querySelector('.pd-bar .pd-status')?.textContent.trim().toLowerCase() === 'sold';
     const page = document.querySelector('link[rel="canonical"]')?.href || location.href;
     text = sold
       ? `Hi Alex, I saw the ${car} has sold. Do you have anything similar? ${page}`

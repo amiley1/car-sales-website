@@ -605,14 +605,10 @@ h1, h2, h3 {
 }
 
 /* --------------------------------------------------------- CAR DETAIL PAGE */
+/* ---------------------------------------------------------- car page */
 .car-detail-loading { text-align: center; padding: 90px 20px; color: var(--text-dim); font-size: 14.5px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
-.car-detail { padding: clamp(32px, 5vw, 56px) 0 clamp(56px, 8vw, 100px); }
 .back-link { display: inline-block; font-size: 13px; color: var(--text-dim); text-decoration: none; margin-bottom: 22px; }
 .back-link:hover { color: var(--accent); }
-.car-detail-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 4vw, 48px); align-items: start; }
-.car-gallery { position: relative; }
-.car-gallery-viewport { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); }
-.car-gallery-track { display: flex; transition: transform .35s ease; }
 .car-gallery-slide {
   position: relative; overflow: hidden;
   flex: 0 0 100%; aspect-ratio: 1/1;
@@ -620,39 +616,129 @@ h1, h2, h3 {
   background: #1a1d24;
   color: var(--text-mute); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
 }
-.car-detail-info h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1; margin: 8px 0 16px; }
-.car-detail-price { font-family: var(--font-head); font-weight: 700; font-size: clamp(26px, 3vw, 34px); color: #fff; margin-bottom: 4px; }
-.finance-box {
-  margin: 0 0 18px; padding: 14px 16px;
-  border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm);
-  background: var(--card); font-size: 13px; line-height: 1.55; color: var(--text-dim);
+.pd{padding:28px 0 72px}
+.pd h2{font-size:22px;margin:0 0 18px}
+.pd .back-link{margin-bottom:18px}
+.pd-eyebrow{display:flex;gap:10px;align-items:center}
+.pd-status{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--border);color:var(--accent)}
+.pd-status.sold{color:var(--text-mute)}
+.pd-status.on-hold{color:#f2d9a0}
+.pd h1{font-size:clamp(32px,4.6vw,54px);line-height:1;margin:10px 0 10px}
+.pd-sub{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--text-dim);font-size:14.5px}
+.pd-sub span+span::before{content:"·";padding:0 10px;color:var(--text-mute)}
+/* Gallery: one row, every photo whole (each tile takes the shape of its photo) */
+.pd-row{display:flex;gap:4px}
+.pd-tile{position:relative;flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;border:0;padding:0;background:var(--card);cursor:zoom-in;overflow:hidden}
+.pd-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.pd-tile:hover img{transform:scale(1.025)}
+.pd-count{position:absolute;right:12px;bottom:12px;background:rgba(11,13,16,.82);color:#fff;font:600 13px var(--font-body);padding:9px 14px;border-radius:99px}
+.pd-strip{display:none}
+.pd-row.stack{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);aspect-ratio:calc(var(--r0) * 1.5)}
+.pd-row.stack .pd-tile:first-of-type{grid-row:1/3}
+.pd-row.stack .pd-tile{aspect-ratio:auto;min-height:0}
+.pd-row.few{justify-content:center}
+.pd-row.few .pd-tile{flex:0 0 auto;height:520px}
+.pd-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+.pd-facts div{padding:16px 18px;border-left:1px solid var(--border)}
+.pd-facts div:first-of-type{border-left:0}
+.pd-facts span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px}
+.pd-facts strong{font:700 22px/1.15 var(--font-head);color:#fff}
+.pd-lead{font-size:17px;line-height:1.65;color:var(--text);margin:0}
+.pd-block{margin-top:44px}
+.pd-high{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pd-high li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.45}
+.pd-high li::before{content:"✓";color:var(--accent);font-weight:700}
+.pd-story{position:relative}
+.pd-story.clamp{max-height:380px;overflow:hidden}
+.pd-story.clamp::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--bg))}
+.pd-story p{font-size:15px;line-height:1.75;color:var(--text-dim);margin:0 0 14px}
+.pd-story h3{font-size:16px;margin:22px 0 10px;color:#fff}
+.pd-story ul{columns:2;column-gap:36px;margin:0 0 18px;padding-left:18px;color:var(--text-dim);font-size:14.5px;line-height:1.6}
+.pd-story li{break-inside:avoid;margin-bottom:4px}
+.pd-story li::marker{color:var(--accent)}
+.pd-textbtn{margin-top:12px;background:none;border:0;border-bottom:1px solid var(--accent);color:var(--text);font:600 14px var(--font-body);padding:4px 0;cursor:pointer}
+.pd-state{font-size:13px;color:var(--text-dim);line-height:1.6;margin:22px 0 0}
+.pd-specs{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin:0}
+.pd-specs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--border-soft);font-size:14px}
+.pd-specs dt{color:var(--text-mute)}.pd-specs dd{margin:0;text-align:right;color:var(--text)}
+.pd-price{font:800 clamp(32px,3vw,40px)/1 var(--font-head);color:#fff}
+.pd-note{font-size:13px;line-height:1.55;color:var(--text-dim);margin:10px 0 0}
+.pd-more-note{margin:0 0 20px}
+.pd-eyebrow .eyebrow{margin:0}
+.pd-note a{color:var(--accent)}
+.pd-assure{list-style:none;padding:0;margin:0;font-size:13.5px;color:var(--text-dim);display:grid;gap:9px}
+/* Price bar */
+.pd-bar{position:sticky;top:var(--nav-h,70px);z-index:20;background:rgba(11,13,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.pd-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
+.pd-bar h1{font-size:clamp(22px,2.6vw,34px);margin:6px 0 0}
+.pd-buy{display:flex;align-items:center;gap:22px;flex:none}
+.pd-buy .pd-price{white-space:nowrap}
+.pd-split{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-top:40px;margin-top:40px;border-top:1px solid var(--border-soft)}
+.pd-split h2{font-size:28px}
+.pd-facts{margin-top:28px}
+.pd-high{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+/* More cars + finance, always last */
+.pd-more{padding:52px 0;border-top:1px solid var(--border-soft);background:var(--bg-alt)}
+.pd-more h2{font-size:26px;margin:0 0 8px}
+.pd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pd-card{text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.pd-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.pd-card .car-photo{aspect-ratio:4/3}
+.pd-card-body{padding:14px 16px 16px}
+.pd-card h3{font:600 14.5px/1.4 var(--font-body);text-transform:none;margin:0 0 6px;color:#fff}
+.pd-card strong{font:700 20px var(--font-head);color:var(--accent)}
+.pd-fin{border-top:1px solid var(--border-soft);padding:32px 0 36px}
+.pd-fin .wrap{display:flex;gap:32px;align-items:center;justify-content:space-between}
+.pd-fin h3{font-size:16px;margin:0 0 8px}
+.pd-fin p{font-size:13px;line-height:1.6;color:var(--text-dim);margin:0 0 4px;max-width:80ch}
+.pd-fin .btn{flex:none}
+.pd-mbar{display:none}
+/* Full-screen photo viewer */
+.pd-viewer{position:fixed;inset:0;z-index:100;background:rgba(5,6,8,.97);display:flex;align-items:center;justify-content:center}
+.pd-viewer img{max-width:94vw;max-height:86vh;border-radius:6px}
+.pd-viewer button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:rgba(18,21,27,.85);color:#fff;font-size:24px;cursor:pointer}
+.pd-viewer .x{top:18px;right:18px}.pd-viewer .l{left:18px;top:50%}.pd-viewer .r{right:18px;top:50%}
+.pd-viewer span{position:absolute;bottom:18px;color:var(--text-dim);font-size:13px}
+@media (max-width:900px){
+  .pd-split{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:28px;margin-top:28px}
+  .pd-split h2{font-size:22px}
+  .pd-cards{grid-template-columns:minmax(0,1fr)}
+  .pd-fin .wrap{flex-direction:column;align-items:flex-start;gap:16px}
 }
-.finance-box .finance-title { display: block; margin-bottom: 6px; color: var(--text); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.finance-box p { margin: 0 0 8px; }
-.finance-box .btn { margin-top: 4px; padding: 10px 18px; }
-.feature-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.feature-chip {
-  font-size: 12px; font-weight: 500; color: var(--text-dim); background: var(--card);
-  border: 1px solid var(--border); border-radius: 20px; padding: 6px 13px;
+@media (max-width:700px){
+  .pd{padding:14px 0 48px}
+  .pd-row{display:none}
+  .pd-strip{display:block;position:relative}
+  .pd-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .pd-track button{scroll-snap-align:start;border:0;padding:0;min-width:0}
+  .pd-facts{grid-template-columns:1fr 1fr}
+  .pd-facts div:nth-of-type(odd){border-left:0}.pd-facts div:nth-of-type(n+3){border-top:1px solid var(--border)}
+  .pd-facts strong{font-size:19px}
+  .pd-high,.pd-specs{grid-template-columns:minmax(0,1fr)}
+  .pd-story ul{columns:1}
+  .pd-bar{position:static}
+  .pd-bar .wrap{display:block}
+  .pd-buy{margin-top:12px}.pd-buy .btn{display:none}
+  .pd-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,13,16,.96);border-top:1px solid var(--border)}
+  .pd-mbar .pd-price{font-size:26px}
+  body:has(.pd-mbar) footer{padding-bottom:96px}
 }
-.car-spec-table { margin-top: clamp(40px, 6vw, 56px); max-width: 70ch; }
-.car-spec-table h2 { font-size: 22px; margin-bottom: 18px; }
-.spec-grid { display: grid; grid-template-columns: 1fr 1fr; row-gap: 18px; column-gap: 40px; border-top: 1px solid var(--border-soft); }
-.spec-row {
-  display: flex; justify-content: space-between; gap: 16px; padding: 12px 0;
-  border-bottom: 1px solid var(--border-soft); font-size: 14px;
+
+/* Enquiry pop-up */
+.pd-dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);overflow:auto;overscroll-behavior:contain}
+.pd-dialog::backdrop{background:rgba(5,6,8,.78);backdrop-filter:blur(4px)}
+.pd-dialog-body{padding:24px}
+.pd-dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.pd-dialog-head h2{font-size:26px;margin:0 0 6px}
+.pd-dialog-head p{margin:0;font-size:13.5px;line-height:1.45;color:var(--text-dim)}
+.pd-x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text);font-size:22px;cursor:pointer}
+.pd-dialog .field input,.pd-dialog .field select,.pd-dialog .field textarea{font-size:16px}
+html:has(.pd-dialog[open]){overflow:hidden}
+@media (max-width:600px){
+  .pd-dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .pd-dialog-body{padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
 }
-@media (max-width: 560px) {
-  .spec-grid { grid-template-columns: 1fr; }
-}
-.spec-row span { color: var(--text-mute); }
-.spec-row strong { color: var(--text); font-weight: 500; text-align: right; }
-.car-detail-description { max-width: 70ch; margin-top: clamp(40px, 6vw, 64px); }
-.car-detail-description h2 { font-size: 22px; margin-bottom: 16px; }
-.car-detail-description p { font-size: 15px; line-height: 1.7; color: var(--text-dim); margin: 0 0 14px; }
-@media (max-width: 760px) {
-  .car-detail-grid { grid-template-columns: 1fr; }
-}
+
 
 /* -------------------------------------------------------------- ENQUIRE */
 .enquire, .careers-teaser {
@@ -838,3 +924,9 @@ footer .wrap { padding: clamp(44px, 5vw, 68px) clamp(16px, 4vw, 48px); }
 .about h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 14px; }
 .about p { max-width: 62ch; margin: 0 auto 10px; font-size: 15px; line-height: 1.7; color: var(--text-dim); }
 .about a { color: var(--accent); }
+
+/* Car pages on phones: the call and WhatsApp buttons sit side by side above the price bar */
+@media (max-width: 700px) {
+  body:has(.pd-mbar) .contact-fab { flex-direction: row; bottom: calc(88px + env(safe-area-inset-bottom)); }
+  body:has(.pd-mbar) footer { padding-bottom: 156px; }
+}
