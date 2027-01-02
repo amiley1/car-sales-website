@@ -340,3 +340,22 @@ document.addEventListener('alpine:init', () => {
   Alpine.data('enquiryForm', enquiryForm);
   Alpine.data('careersApplyForm', careersApplyForm);
 });
+
+// Car photos fill their frame (see styles.css). Wide ones are marked, and given the studio's own
+// wall and floor colours (read from the photo's corners) to fade into.
+function framePhoto(img) {
+  const box = img.parentElement;
+  const wide = img.naturalWidth > img.naturalHeight * 1.05;
+  box.classList.toggle('wide', wide);
+  if (!wide) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 10;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, 10, 10);
+  const corner = y => {
+    const a = ctx.getImageData(0, y, 1, 1).data, b = ctx.getImageData(9, y, 1, 1).data;
+    return `rgb(${[0, 1, 2].map(i => Math.max(a[i], b[i])).join(',')})`;
+  };
+  box.style.setProperty('--wall', corner(0));
+  box.style.setProperty('--floor', corner(9));
+}

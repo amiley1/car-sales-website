@@ -542,14 +542,32 @@ h1, h2, h3 {
   color: var(--text-mute); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
   text-decoration: none;
 }
-.car-photo::before, .car-gallery-slide::before {
-  content: ''; position: absolute; inset: -24px; z-index: 0;
-  background: var(--bg) 50% 8% / cover no-repeat; filter: blur(26px) saturate(.9) brightness(1.04);
+/* Every photo fills its frame, with the car kept in the middle */
+.car-photo img, .car-gallery-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; display: block; }
+/* Wide photos would lose the ends of the car: zoom only as far as --zoom, and fade into the studio wall and floor */
+.car-photo.wide, .car-gallery-slide.wide { background: linear-gradient(var(--wall), var(--floor)); }
+.car-photo.wide img, .car-gallery-slide.wide img {
+  flex: none; width: calc(var(--zoom, 1) * 100%); max-width: none; height: auto; transform: translateX(var(--shift, 0%));
+  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
 }
-/* Whole photo visible (nothing chopped off); the blurred copy above fills any spare space */
-.car-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
-/* Edited studio shots are landscape: fill the square card so no blurred band sits behind the price */
-.car-photo img[src$="-studio.jpg"] { object-fit: cover; }
+/* Per-photo framing */
+.wide img[src$="-studio.jpg"] { --zoom: 1.34; }
+.wide img[src*="/1991-nissan-skyline-r32-gtr-series-1/photo-1"] { --zoom: 1.42; --shift: -1%; }
+.wide img[src*="/1990-nissan-skyline-r32-gtr/photo-1"] { --zoom: 1.34; --shift: 0%; }
+.wide img[src*="/1991-lamborghini-diablo-rhd-pre-vt/photo-1"] { --zoom: 1.43; --shift: -4%; }
+.wide img[src*="/1992-nissan-skyline-r32-gtst-mspec-732-black/photo-1"] { --zoom: 1.08; --shift: -0.5%; }
+.wide img[src*="/1992-nissan-skyline-r32-gtst-typem-stock-kh2-111k/photo-1"] { --zoom: 1.17; --shift: -4.5%; }
+.wide img[src*="/1990-nissan-skyline-r32-gtst-series-1-tg0-light-grey-122k/photo-1"] { --zoom: 1.19; --shift: -2%; }
+.wide img[src*="/1995-nissan-skyline-r33-gtr-series-1-lp2-midnight-purple-119k/photo-1"] { --zoom: 1.5; --shift: -3%; }
+.wide img[src*="/1989-nissan-skyline-r32-gtr-series-1-kh2-impul-rs-78k/photo-1"] { --zoom: 1.47; --shift: -4%; }
+.wide img[src*="/1992-nissan-skyline-r32-gtr-series-2-kl0-silver-125k/photo-1"] { --zoom: 1.22; --shift: 1%; }
+.wide img[src*="/1989-nissan-skyline-r32-gtr-kh2-gunmetal-t51r-540hp/photo-1"] { --zoom: 1.09; --shift: -4%; }
+.wide img[src*="/1993-nissan-skyline-r32-gtr-series-3-326-white-238k/photo-1"] { --zoom: 1.16; --shift: -2%; }
+.wide img[src*="/1990-nissan-skyline-r32-gtr-series-1-kh2-gunmetal-oem-88k/photo-1"] { --zoom: 1.27; --shift: -5%; }
+.car-photo img[src*="/1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal/photo-1"], .car-gallery-slide img[src*="/1992-nissan-skyline-r32-gtst-mspec-kh2-gunmetal/photo-1"] { object-position: 50% 40%; }
+.car-photo img[src*="/1994-nissan-skyline-r32-gtr-white/photo-1"], .car-gallery-slide img[src*="/1994-nissan-skyline-r32-gtr-white/photo-1"] { object-position: 50% 20%; }
+.car-photo img[src*="/1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k/photo-1"], .car-gallery-slide img[src*="/1992-nissan-skyline-r32-gtst-rb25det-swap-kh2-144k/photo-1"] { object-position: 50% 40%; }
 .car-badge, .car-price { z-index: 2; }
 .car-title-link { text-decoration: none; }
 .car-title-link:hover h3 { color: var(--accent); }
@@ -562,7 +580,7 @@ h1, h2, h3 {
 .car-badge.sold { color: var(--text-mute); }
 .car-price {
   position: absolute; bottom: 10px; left: 12px; font-family: var(--font-head); font-weight: 700;
-  font-size: 22px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6);
+  font-size: 22px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.65);
 }
 .car-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .car-body h3 { font-size: 17px; font-weight: 600; text-transform: none; font-family: var(--font-body); color: #fff; }
@@ -604,12 +622,11 @@ h1, h2, h3 {
 .car-gallery-track { display: flex; transition: transform .35s ease; }
 .car-gallery-slide {
   position: relative; overflow: hidden;
-  flex: 0 0 100%; aspect-ratio: 4/3;
+  flex: 0 0 100%; aspect-ratio: 1/1;
   display: flex; align-items: center; justify-content: center;
   background: #1a1d24;
   color: var(--text-mute); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
 }
-.car-gallery-slide img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
 .car-detail-info h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1; margin: 8px 0 16px; }
 .car-detail-price { font-family: var(--font-head); font-weight: 700; font-size: clamp(26px, 3vw, 34px); color: #fff; margin-bottom: 4px; }
 .finance-box {
