@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://www.alexmileyjdm.com/stock.html">
+<link rel="canonical" href="https://www.alexmileyjdm.com/stock">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alex Miley JDM">
 <meta property="og:title" content="All Stock — Alex Miley JDM">
@@ -34,12 +34,12 @@
     <a href="/" class="brand">Alex Miley <span>JDM</span></a>
 
     <div class="nav-links">
-      <a href="stock.html" style="color: var(--text);">Stock</a>
-      <a href="registry.html">Registry</a>
+      <a href="stock" style="color: var(--text);">Stock</a>
+      <a href="registry">Registry</a>
       <a href="/#how">How it works</a>
       <a href="/#gallery">Gallery</a>
       <a href="/#compliance">Compliance</a>
-      <a href="careers.html">Careers</a>
+      <a href="careers">Careers</a>
     </div>
     <a href="/#enquire" class="btn btn-primary nav-cta-desktop">Enquire now</a>
 
@@ -49,12 +49,12 @@
   </div>
 
   <div class="mobile-menu" :class="{ 'is-open': open }" x-cloak>
-    <a href="stock.html" @click="open = false">Stock</a>
-    <a href="registry.html" @click="open = false">Registry</a>
+    <a href="stock" @click="open = false">Stock</a>
+    <a href="registry" @click="open = false">Registry</a>
     <a href="/#how" @click="open = false">How it works</a>
     <a href="/#gallery" @click="open = false">Gallery</a>
     <a href="/#compliance" @click="open = false">Compliance</a>
-    <a href="careers.html" @click="open = false">Careers</a>
+    <a href="careers" @click="open = false">Careers</a>
     <a href="/#enquire" @click="open = false">Enquire now</a>
   </div>
 </nav>
@@ -99,14 +99,14 @@
       <div class="stock-grid">
         <template x-for="car in filtered" :key="car.id">
           <div class="car-card">
-            <a class="car-photo" :href="'car.html?slug=' + car.slug" :style="'--bg:url(\'' + car.photos[0] + '\')'">
+            <a class="car-photo" :href="'car?slug=' + car.slug" :style="'--bg:url(\'' + car.photos[0] + '\')'">
               <img :src="car.photos[0]" :alt="car.title" loading="lazy">
               <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
               <span class="car-price" x-text="priceLabel(car)"></span>
             </a>
             <div class="car-body">
               <div>
-                <a :href="'car.html?slug=' + car.slug" class="car-title-link"><h3 x-text="car.title"></h3></a>
+                <a :href="'car?slug=' + car.slug" class="car-title-link"><h3 x-text="car.title"></h3></a>
                 <div class="car-meta" x-text="car.location"></div>
               </div>
               <div class="car-tags">
@@ -142,12 +142,12 @@
 
       <div class="footer-col">
         <h4>— Explore</h4>
-        <a href="stock.html">Current stock</a>
-        <a href="registry.html">GT-R Registry</a>
+        <a href="stock">Current stock</a>
+        <a href="registry">GT-R Registry</a>
         <a href="/#how">How it works</a>
         <a href="/#gallery">Gallery</a>
         <a href="/#compliance">Compliance</a>
-        <a href="careers.html">Careers</a>
+        <a href="careers">Careers</a>
         <a href="/#enquire">Enquire</a>
       </div>
       <div class="footer-col">
@@ -157,8 +157,8 @@
       </div>
       <div class="footer-col">
         <h4>— Policies</h4>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy">Privacy Policy</a>
+        <a href="terms">Terms &amp; Conditions</a>
       </div>
     </div>
     <div class="footer-bottom">

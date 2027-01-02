@@ -24,6 +24,16 @@ async function sendForm(form, subject) {
   return res.ok && String(reply.success) === 'true';
 }
 
+// Keep the address bar clean. GitHub Pages serves /stock from stock.html, so links
+// leave the extension off; old .html and #top addresses are tidied on arrival.
+// (Only the live site drops .html: a local preview server needs the extension.)
+if (location.protocol.startsWith('http')) {
+  let path = location.pathname.replace(/index\.html$/, '');
+  if (location.hostname.endsWith('alexmileyjdm.com')) path = path.replace(/\.html$/, '');
+  const hash = location.hash === '#top' ? '' : location.hash;
+  if (path !== location.pathname || hash !== location.hash) history.replaceState(null, '', path + location.search + hash);
+}
+
 // Compliance map path data below traces Australia's real state borders
 // (public-domain geography), plotted on a 0 0 500 480 viewBox.
 const COMPLIANCE_STATES = [
