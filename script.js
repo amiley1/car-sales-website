@@ -176,6 +176,9 @@ function stockSection(opts = {}) {
       try {
         const res = await fetch('stock.json');
         this.cars = await res.json();
+        // stock?type=R32 GT-R opens with that model already selected
+        const wanted = new URLSearchParams(window.location.search).get('type');
+        if (wanted && this.cars.some((c) => c.type === wanted)) this.filter = wanted;
       } catch (e) {
         console.error('Failed to load stock.json', e);
       } finally {
@@ -194,6 +197,15 @@ function stockSection(opts = {}) {
       const rank = (c) => (c.status === 'available' ? 0 : c.status === 'on hold' ? 1 : 2);
       list.sort((a, b) => rank(a) - rank(b));
       return list;
+    },
+    // One tile per model that has something for sale; the photo is its newest listing.
+    get models() {
+      const groups = {};
+      for (const c of this.sorted) {
+        const g = groups[c.type] || (groups[c.type] = { type: c.type, photo: c.photos[0], available: 0 });
+        if (c.status === 'available') g.available += 1;
+      }
+      return Object.values(groups).filter((g) => g.available).sort((a, b) => b.available - a.available);
     },
     get filtered() {
       return limit ? this.sorted.slice(0, limit) : this.sorted;

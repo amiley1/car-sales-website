@@ -76,23 +76,89 @@
   </div>
 </section>
 
-<!-- ==================================================== SPECIALTIES === -->
-<section class="specialties">
+<!-- ====================================================== KEY FACTS === -->
+<section class="facts" aria-label="Why buy from us">
   <div class="wrap">
-    <div class="spec-grid">
-      <div class="spec-card">
-        <h3>Skyline GT-R</h3>
-        <p>R32, R33 and R34 — sourced and sold with the history and paperwork we hold for each car.</p>
-      </div>
-      <div class="spec-card">
-        <h3>Supra &amp; JDM icons</h3>
-        <p>MK4 Supras and the rest of Japan's greats, hand-picked for condition, originality and the right spec.</p>
-      </div>
-      <div class="spec-card">
-        <h3>Import &amp; compliance</h3>
-        <p>We handle sourcing and Queensland compliance. Each state has its own legal rules, so please contact us for further information.</p>
-      </div>
+    <ul class="facts-list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Queensland compliance completed</h3><p>Each state has its own legal rules. Please contact us for further information.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><h3>Australia-wide &amp; overseas</h3><p>We can ship your car. Quoted separately for each one.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><h3>Finance introductions</h3><p>We can introduce you to a licensed finance provider.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><h3>Gold Coast, by appointment</h3><p>Book a viewing or inspection before you decide.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================== SHOP BY MODEL === -->
+<section class="models">
+  <div class="wrap" x-data="stockSection()">
+    <div class="models-head">
+      <div class="eyebrow">Find your car</div>
+      <h2>Shop by model</h2>
     </div>
+    <div class="model-grid">
+      <template x-for="m in models" :key="m.type">
+        <a class="model-tile" :href="'stock?type=' + encodeURIComponent(m.type)">
+          <div class="car-photo"><img :src="m.photo" :alt="m.type" loading="lazy" @load="framePhoto($el)"></div>
+          <div class="model-label">
+            <h3 x-text="m.type"></h3>
+            <span x-text="m.available + ' for sale \u2192'"></span>
+          </div>
+        </a>
+      </template>
+    </div>
+    <div class="model-wanted">
+      <p><strong>After something else?</strong> Supra, R34, a particular colour or spec: tell us and we'll keep it in mind.</p>
+      <a href="#enquire" class="btn btn-outline" @click="Alpine.store('enquiry').message = 'I am looking for: '">Tell us what you want</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================== AVAILABLE NOW === -->
+<section id="stock" class="stock">
+  <div class="wrap" x-data="stockSection({ limit: 6 })">
+    <div class="stock-head">
+      <div>
+        <div class="eyebrow">For sale now</div>
+        <h2>Available now</h2>
+        <p style="color: var(--text-dim); font-size: 14.5px; margin-top: 12px; max-width: 48ch;">The newest cars for sale right now. Everything else is on the full stock page.</p>
+      </div>
+      <a href="stock" class="btn btn-primary">View all stock →</a>
+    </div>
+
+    <template x-if="loading">
+      <div class="stock-empty">Loading stock…</div>
+    </template>
+
+    <template x-if="!loading && filtered.length === 0">
+      <div class="stock-empty">No cars currently listed — check back soon.</div>
+    </template>
+
+    <template x-if="!loading && filtered.length > 0">
+      <div class="stock-grid">
+        <template x-for="car in filtered" :key="car.id">
+          <div class="car-card">
+            <a class="car-photo" :href="'/cars/' + car.slug + '/'">
+              <img :src="car.photos[0]" :alt="car.title" loading="lazy" @load="framePhoto($el)">
+              <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
+              <span class="car-price" x-text="priceLabel(car)"></span>
+            </a>
+            <div class="car-body">
+              <div>
+                <a :href="'/cars/' + car.slug + '/'" class="car-title-link"><h3 x-text="car.title"></h3></a>
+                <div class="car-meta" x-text="car.location"></div>
+              </div>
+              <div class="car-tags">
+                <span x-text="car.odometer"></span>
+                <span x-text="car.transmission"></span>
+                <span x-text="car.fuel"></span>
+              </div>
+              <p class="blurb" x-text="car.blurb"></p>
+              <button class="btn btn-outline" @click="enquireAbout(car)">Enquire about this car</button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
   </div>
 </section>
 
@@ -245,55 +311,6 @@
       </div>
     </div>
     <p class="compliance-disclaimer">General guide only, correct at time of writing — requirements change, so always confirm current rules with your state's road transport authority before you buy or sell.</p>
-  </div>
-</section>
-
-<!-- ======================================================== STOCK === -->
-<section id="stock" class="stock">
-  <div class="wrap" x-data="stockSection({ limit: 6 })">
-    <div class="stock-head">
-      <div>
-        <div class="eyebrow">For sale now</div>
-        <h2>Current stock</h2>
-        <p style="color: var(--text-dim); font-size: 14.5px; margin-top: 12px; max-width: 48ch;">The 6 most recently listed cars. See everything we've got on the full stock page.</p>
-      </div>
-      <a href="stock" class="btn btn-primary">View all stock →</a>
-    </div>
-
-    <template x-if="loading">
-      <div class="stock-empty">Loading stock…</div>
-    </template>
-
-    <template x-if="!loading && filtered.length === 0">
-      <div class="stock-empty">No cars currently listed — check back soon.</div>
-    </template>
-
-    <template x-if="!loading && filtered.length > 0">
-      <div class="stock-grid">
-        <template x-for="car in filtered" :key="car.id">
-          <div class="car-card">
-            <a class="car-photo" :href="'/cars/' + car.slug + '/'">
-              <img :src="car.photos[0]" :alt="car.title" loading="lazy" @load="framePhoto($el)">
-              <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
-              <span class="car-price" x-text="priceLabel(car)"></span>
-            </a>
-            <div class="car-body">
-              <div>
-                <a :href="'/cars/' + car.slug + '/'" class="car-title-link"><h3 x-text="car.title"></h3></a>
-                <div class="car-meta" x-text="car.location"></div>
-              </div>
-              <div class="car-tags">
-                <span x-text="car.odometer"></span>
-                <span x-text="car.transmission"></span>
-                <span x-text="car.fuel"></span>
-              </div>
-              <p class="blurb" x-text="car.blurb"></p>
-              <button class="btn btn-outline" @click="enquireAbout(car)">Enquire about this car</button>
-            </div>
-          </div>
-        </template>
-      </div>
-    </template>
   </div>
 </section>
 
