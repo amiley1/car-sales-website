@@ -819,3 +819,16 @@ footer .wrap { padding: clamp(44px, 5vw, 68px) clamp(16px, 4vw, 48px); }
 .form-consent input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
 .form-note { font-size: 12.5px; line-height: 1.5; margin: 0 0 14px; opacity: .8; }
 .form-note a { color: inherit; text-decoration: underline; }
+
+/* Floating call and WhatsApp buttons (added by script.js) */
+.contact-fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; gap: 10px; }
+.contact-fab a { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, .5); transition: transform .15s ease; }
+.contact-fab a:hover { transform: translateY(-2px); }
+.contact-fab a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.contact-fab svg { width: 26px; height: 26px; }
+.contact-fab .fab-wa { background: #1fae54; }
+.contact-fab .fab-call { background: var(--accent); }
+/* leave room so the buttons never sit over the last lines of the footer */
+@media (max-width: 1360px) { footer { padding-bottom: 130px; } }
+@media (prefers-reduced-motion: reduce) { .contact-fab a { transition: none; } }
+@media print { .contact-fab { display: none; } }
