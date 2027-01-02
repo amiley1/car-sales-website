@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alex Miley Reviews — Seller Rating &amp; Feedback | Alex Miley JDM</title>
-<meta name="description" content="Alex Miley reviews: 4.3 out of 5 from 146 Facebook Marketplace ratings. See what Alex Miley JDM is tagged for most, and check the numbers yourself.">
+<meta name="description" content="Alex Miley reviews: 4.3 out of 5 from 146 Facebook Marketplace ratings. Plus handover photos of buyers with their cars. Check the numbers yourself.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Alex Miley JDM">
 <meta property="og:url" content="https://www.alexmileyjdm.com/reviews">
 <meta property="og:title" content="Alex Miley Reviews — Seller Rating &amp; Feedback | Alex Miley JDM">
-<meta property="og:description" content="Alex Miley reviews: 4.3 out of 5 from 146 Facebook Marketplace ratings. See what Alex Miley JDM is tagged for most, and check the numbers yourself.">
+<meta property="og:description" content="Alex Miley reviews: 4.3 out of 5 from 146 Facebook Marketplace ratings. Plus handover photos of buyers with their cars. Check the numbers yourself.">
 <meta property="og:image" content="https://www.alexmileyjdm.com/assets/site/hero-r32.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -23,6 +23,23 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="reviews.css">
 
+<script>
+document.addEventListener('alpine:init', () => {
+  Alpine.data('handoverGallery', () => ({
+    open: false, i: 0, x0: null, y0: 0, from: null, items: [],
+    init() { this.items = [...this.$root.querySelectorAll('.hc-item')].map(b => ({ src: b.querySelector('img').getAttribute('src'), alt: b.querySelector('img').alt, cap: b.dataset.cap })); },
+    show(n) { this.from = document.activeElement; this.i = n; this.open = true; document.body.style.overflow = 'hidden'; this.$nextTick(() => setTimeout(() => this.$root.querySelector('.lb-x').focus(), 50)); },
+    close() { if (!this.open) return; this.open = false; document.body.style.overflow = ''; if (this.from) this.from.focus({ preventScroll: true }); },
+    touch(e) { const t = e.touches[0]; this.x0 = e.touches.length === 1 ? t.clientX : null; this.y0 = t.clientY; },
+    swipe(e) { if (this.x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - this.x0; this.x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - this.y0)) (dx < 0 ? this.next() : this.prev()); },
+    trap(e) { const b = [...e.currentTarget.querySelectorAll('button')], k = b.indexOf(document.activeElement);
+      e.preventDefault(); b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); },
+    next() { this.i = (this.i + 1) % this.items.length; },
+    prev() { this.i = (this.i - 1 + this.items.length) % this.items.length; },
+  }));
+});
+</script>
 <script src="script.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
 </head>
@@ -132,6 +149,106 @@
   </div>
 </section>
 
+<div x-data="handoverGallery()" @keydown.escape.window="close()" @keydown.arrow-right.window="open && next()" @keydown.arrow-left.window="open && prev()">
+
+<!-- ======================================================= HANDOVERS === -->
+<!-- Only add a photo with the buyer's OK. -->
+<section class="rev-section alt" id="handovers">
+  <div class="wrap">
+    <div class="rev-head">
+      <div class="eyebrow">Delivered</div>
+      <h2>Handover day</h2>
+      <p>The best part of the job: the keys going to a new owner. Tap any photo to see it larger.</p>
+    </div>
+    <div class="ho-grid">
+      <button type="button" class="hc-item" @click="show(0)" data-cap="Black R32 Skyline · keys in hand">
+        <img src="assets/handovers/handover-01.jpg" alt="New owner holding the keys beside a black Nissan Skyline R32" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">Black R32 Skyline · keys in hand</span>
+      </button>
+      <button type="button" class="hc-item" @click="show(1)" data-cap="White R32 Skyline · mesh wheels">
+        <img src="assets/handovers/handover-02.jpg" alt="New owner with the key beside a white Nissan Skyline R32 on mesh wheels" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">White R32 Skyline · mesh wheels</span>
+      </button>
+      <button type="button" class="hc-item" @click="show(2)" data-cap="Black R32 Skyline">
+        <img src="assets/handovers/handover-06.jpg" alt="New owner giving a thumbs up beside a black Nissan Skyline R32" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">Black R32 Skyline</span>
+      </button>
+      <button type="button" class="hc-item land" @click="show(3)" data-cap="Silver R32 Skyline">
+        <img src="assets/handovers/handover-03.jpg" alt="New owner giving a thumbs up beside a silver Nissan Skyline R32" width="1024" height="768" loading="lazy">
+        <span class="hc-cap">Silver R32 Skyline</span>
+      </button>
+      <button type="button" class="hc-item land" @click="show(4)" data-cap="Black R32 Skyline">
+        <img src="assets/handovers/handover-04.jpg" alt="New owner standing beside a black Nissan Skyline R32" width="1024" height="768" loading="lazy">
+        <span class="hc-cap">Black R32 Skyline</span>
+      </button>
+      <button type="button" class="hc-item" @click="show(5)" data-cap="Gunmetal R32 Skyline">
+        <img src="assets/handovers/handover-07.jpg" alt="New owner giving a thumbs up beside a gunmetal Nissan Skyline R32" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">Gunmetal R32 Skyline</span>
+      </button>
+      <button type="button" class="hc-item" @click="show(6)" data-cap="R32 Skyline · new owner">
+        <img src="assets/handovers/handover-09.jpg" alt="New owner standing in front of a dark Nissan Skyline R32" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">R32 Skyline · new owner</span>
+      </button>
+      <button type="button" class="hc-item" @click="show(7)" data-cap="Black Nissan 180SX">
+        <img src="assets/handovers/handover-10.jpg" alt="New owner giving a thumbs up beside a black Nissan 180SX in the rain" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">Black Nissan 180SX</span>
+      </button>
+      <button type="button" class="hc-item land" @click="show(8)" data-cap="White R32 Skyline">
+        <img src="assets/handovers/handover-05.jpg" alt="New owner making a shaka sign behind a white Nissan Skyline R32" width="1024" height="768" loading="lazy">
+        <span class="hc-cap">White R32 Skyline</span>
+      </button>
+      <button type="button" class="hc-item land" @click="show(9)" data-cap="Gunmetal R32 Skyline">
+        <img src="assets/handovers/handover-08.jpg" alt="New owner standing beside a gunmetal Nissan Skyline R32" width="1024" height="768" loading="lazy">
+        <span class="hc-cap">Gunmetal R32 Skyline</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== DELIVERY === -->
+<section class="rev-section">
+  <div class="wrap hc-ship">
+    <div class="hc-ship-pics">
+      <button type="button" class="hc-item" @click="show(10)" data-cap="White R32 loaded for transport">
+        <img src="assets/handovers/delivery-01.jpg" alt="A white Nissan Skyline R32 loaded on a curtain-sided transport truck" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">White R32 loaded for transport</span>
+      </button>
+      <button type="button" class="hc-item" @click="show(11)" data-cap="Secured for the trip">
+        <img src="assets/handovers/delivery-02.jpg" alt="A white Nissan Skyline R32 secured inside an open-sided transport truck" width="768" height="1024" loading="lazy">
+        <span class="hc-cap">Secured for the trip</span>
+      </button>
+    </div>
+    <div>
+      <div class="eyebrow">Buying from interstate or overseas?</div>
+      <h2>We can ship your car</h2>
+      <p>You don't have to be on the Gold Coast to buy from us. We can ship Australia-wide and internationally, quoted separately for each car. Each state and country has its own legal rules, so please contact us for further information.</p>
+      <ul>
+        <li>Walk-around videos and underside photos on request</li>
+        <li>Pre-purchase inspections welcome</li>
+        <li>Finance may be available</li>
+      </ul>
+      <div class="rev-hero-actions">
+        <a href="stock" class="btn btn-primary">Browse current stock</a>
+        <a href="/#enquire" class="btn btn-outline">Ask about shipping</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== LIGHTBOX === -->
+<div class="lb" x-show="open" x-cloak x-transition.opacity @click.self="close()" role="dialog" aria-modal="true" aria-label="Photo viewer"
+     @touchstart.passive="touch($event)" @touchend="swipe($event)" @keydown.tab="trap($event)">
+  <button type="button" class="lb-x" @click="close()" aria-label="Close">&times;</button>
+  <button type="button" class="lb-p" @click="prev()" aria-label="Previous photo">&lsaquo;</button>
+  <figure>
+    <img :src="items[i] && items[i].src" :alt="items[i] && items[i].alt">
+    <figcaption x-text="items[i] && items[i].cap"></figcaption>
+  </figure>
+  <button type="button" class="lb-n" @click="next()" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+</div>
+
 <!-- ===================================================== EXPECTATIONS === -->
 <section class="rev-section alt">
   <div class="wrap">
@@ -154,33 +271,16 @@
       <article class="expect-card">
         <div class="expect-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
         <h3>Walk-arounds on request</h3>
-        <p>Ask for a walk-around video or underside photos and we'll send them, so you can see the car properly from anywhere in Australia.</p>
+        <p>Ask for a walk-around video or underside photos and we'll send them, so you can see the car properly wherever you are.</p>
       </article>
       <article class="expect-card">
         <div class="expect-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         <h3>Inspections welcome</h3>
-        <p>Pre-purchase inspections are welcome, and finance may be available. Interstate buyers can have the car shipped.</p>
+        <p>Pre-purchase inspections are welcome, and finance may be available. Interstate and overseas buyers can have the car shipped.</p>
       </article>
     </div>
   </div>
 </section>
-
-<!-- ==================== HANDOVERS (hidden until there are approved photos) ====================
-  Only add a photo with the buyer's OK. Remove these comment markers to show the section.
-
-<section class="rev-section">
-  <div class="wrap">
-    <div class="rev-head">
-      <div class="eyebrow">Delivered</div>
-      <h2>Handover day</h2>
-      <p>The best part of the job: the keys going to a new owner.</p>
-    </div>
-    <div class="handover-grid">
-      (add one <figure><img src="assets/handovers/NAME.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> per approved photo)
-    </div>
-  </div>
-</section>
--->
 
 <!--
   RESERVED — WRITTEN TESTIMONIALS (add only REAL quotes, with the buyer's
