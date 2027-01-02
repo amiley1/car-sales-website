@@ -208,7 +208,8 @@ function stockSection(opts = {}) {
       return Object.values(groups).filter((g) => g.available).sort((a, b) => b.available - a.available);
     },
     get filtered() {
-      return limit ? this.sorted.slice(0, limit) : this.sorted;
+      const list = opts.availableOnly ? this.sorted.filter((c) => c.status === 'available') : this.sorted;
+      return limit ? list.slice(0, limit) : list;
     },
     priceLabel(car) {
       const price = '$' + car.price.toLocaleString('en-AU');
