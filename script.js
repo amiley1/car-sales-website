@@ -228,13 +228,6 @@ function carDetail() {
       const price = '$' + this.car.price.toLocaleString('en-AU');
       return this.car.status === 'sold' ? ('Sold · ' + price) : price;
     },
-    // BETA — placeholder finance estimate only: (price / 1000) * 5 per week.
-    // Not a real finance quote; replace with an actual lender calculation
-    // before this is presented to customers as a genuine offer.
-    financeLabel() {
-      const perWeek = Math.round((this.car.price / 1000) * 5);
-      return '$' + perWeek.toLocaleString('en-AU') + ' per week';
-    },
     badgeClass() {
       return this.car.status === 'available' ? 'available' : this.car.status === 'on hold' ? 'on-hold' : 'sold';
     },

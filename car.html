@@ -106,7 +106,12 @@
               <h1 x-text="car.title"></h1>
               <div class="car-detail-price" x-text="priceLabel()"></div>
               <template x-if="car.status !== 'sold'">
-                <div class="finance-estimate">Finance from <strong x-text="financeLabel()"></strong>* <span class="finance-note">*estimate only, beta</span></div>
+                <div class="finance-box">
+                  <strong class="finance-title">Finance</strong>
+                  <p>Finance may be available through a licensed third-party provider. Ask us and, with your consent, we'll introduce you. Approval is subject to the provider's lending criteria, and fees and charges apply. We're not a credit provider and don't give credit advice.</p>
+                  <p class="finance-disclosure">We may receive a commission or other benefit from the provider if you take out finance through our introduction.</p>
+                  <button type="button" class="btn btn-outline" @click="enquire">Ask about finance</button>
+                </div>
               </template>
               <div class="car-tags">
                 <span x-text="car.year"></span>
