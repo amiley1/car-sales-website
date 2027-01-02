@@ -26,8 +26,12 @@
 <script>
 document.addEventListener('alpine:init', () => {
   Alpine.data('handoverGallery', () => ({
-    open: false, i: 0, x0: null, y0: 0, from: null, items: [],
+    open: false, i: 0, c: 0, sx: null, x0: null, y0: 0, from: null, items: [],
     init() { this.items = [...this.$root.querySelectorAll('.hc-item')].map(b => ({ src: b.querySelector('img').getAttribute('src'), alt: b.querySelector('img').alt, cap: b.dataset.cap })); },
+    ship(d) { this.c = (this.c + d + 6) % 6; },
+    shipTouch(e) { this.sx = e.touches.length === 1 ? e.touches[0].clientX : null; },
+    shipSwipe(e) { if (this.sx === null) return; const dx = e.changedTouches[0].clientX - this.sx; this.sx = null;
+      if (Math.abs(dx) > 40) { e.preventDefault(); this.ship(dx < 0 ? 1 : -1); } },
     show(n) { this.from = document.activeElement; this.i = n; this.open = true; document.body.style.overflow = 'hidden'; this.$nextTick(() => setTimeout(() => this.$root.querySelector('.lb-x').focus(), 50)); },
     close() { if (!this.open) return; this.open = false; document.body.style.overflow = ''; if (this.from) this.from.focus({ preventScroll: true }); },
     touch(e) { const t = e.touches[0]; this.x0 = e.touches.length === 1 ? t.clientX : null; this.y0 = t.clientY; },
@@ -170,15 +174,30 @@ document.addEventListener('alpine:init', () => {
 <!-- ======================================================== DELIVERY === -->
 <section class="rev-section alt">
   <div class="wrap hc-ship">
-    <div class="hc-ship-pics">
-      <button type="button" class="hc-item" @click="show(10)" data-cap="White R32 loaded for transport">
-        <img src="assets/handovers/delivery-01.jpg" alt="A white Nissan Skyline R32 loaded on a curtain-sided transport truck" width="768" height="1024" loading="lazy">
-        <span class="hc-cap">White R32 loaded for transport</span>
-      </button>
-      <button type="button" class="hc-item" @click="show(11)" data-cap="Secured for the trip">
-        <img src="assets/handovers/delivery-02.jpg" alt="A white Nissan Skyline R32 secured inside an open-sided transport truck" width="768" height="1024" loading="lazy">
-        <span class="hc-cap">Secured for the trip</span>
-      </button>
+    <div class="ship-car" role="region" aria-roledescription="carousel" aria-label="Cars being shipped">
+      <div class="ship-stage" @touchstart.passive="shipTouch($event)" @touchend="shipSwipe($event)">
+        <button type="button" class="hc-item ship-slide on" :class="{ on: c === 0 }" @click="show(10)" data-cap="White R32 loaded for transport">
+          <img src="assets/handovers/delivery-01.jpg" alt="A white Nissan Skyline R32 loaded on a curtain-sided transport truck" width="1200" height="1600" loading="lazy">
+        </button>
+        <button type="button" class="hc-item ship-slide" :class="{ on: c === 1 }" @click="show(11)" data-cap="Black R32 on the truck">
+          <img src="assets/handovers/delivery-03.jpg" alt="A black Nissan Skyline R32 on a curtain-sided transport truck with its side open" width="1200" height="900" loading="lazy">
+        </button>
+        <button type="button" class="hc-item ship-slide" :class="{ on: c === 2 }" @click="show(12)" data-cap="Gunmetal R32 on board">
+          <img src="assets/handovers/delivery-04.jpg" alt="A gunmetal Nissan Skyline R32 on black wheels inside a curtain-sided transport truck" width="1200" height="1600" loading="lazy">
+        </button>
+        <button type="button" class="hc-item ship-slide" :class="{ on: c === 3 }" @click="show(13)" data-cap="Grey R32 ready to go">
+          <img src="assets/handovers/delivery-05.jpg" alt="A dark grey Nissan Skyline R32 on silver wheels inside a curtain-sided transport truck" width="1200" height="1600" loading="lazy">
+        </button>
+        <button type="button" class="hc-item ship-slide" :class="{ on: c === 4 }" @click="show(14)" data-cap="Secured for the trip">
+          <img src="assets/handovers/delivery-02.jpg" alt="A white Nissan Skyline R32 secured inside an open-sided transport truck" width="768" height="1024" loading="lazy">
+        </button>
+        <button type="button" class="hc-item ship-slide" :class="{ on: c === 5 }" @click="show(15)" data-cap="Loading day">
+          <img src="assets/handovers/delivery-06.jpg" alt="A white Nissan Skyline R32 waiting beside the lowered ramp of a transport truck" width="1200" height="1600" loading="lazy">
+        </button>
+        <button type="button" class="ship-arrow prev" @click="ship(-1)" aria-label="Previous shipping photo">&lsaquo;</button>
+        <button type="button" class="ship-arrow next" @click="ship(1)" aria-label="Next shipping photo">&rsaquo;</button>
+      </div>
+      <p class="ship-cap" aria-live="polite"><span x-text="items[10 + c] ? items[10 + c].cap : ''">White R32 loaded for transport</span> · <span x-text="c + 1">1</span> of 6</p>
     </div>
     <div>
       <div class="eyebrow">Buying from interstate or overseas?</div>

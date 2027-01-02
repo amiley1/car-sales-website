@@ -210,9 +210,6 @@
 @media (hover: none) { .hc-item .hc-cap { opacity: 1; transform: none; } }
 
 .hc-ship { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-.hc-ship-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.hc-ship-pics .hc-item { margin: 0; }
-.hc-ship-pics .hc-item img { aspect-ratio: 3 / 4; object-fit: cover; }
 .hc-ship h2 { font-size: clamp(32px, 4.6vw, 52px); margin: 6px 0 14px; }
 .hc-ship p { color: var(--text-dim); line-height: 1.7; font-size: 15.5px; margin: 0 0 14px; max-width: 54ch; }
 .hc-ship ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
@@ -234,8 +231,8 @@
 .ho-grid .hc-item { grid-column: span 2; margin: 0; aspect-ratio: 3 / 4; }
 .ho-grid .hc-item.land { grid-column: span 3; aspect-ratio: 4 / 3; }
 .ho-grid .hc-item img { width: 100%; height: 100%; object-fit: cover; }
-@media (hover: none) { .ho-grid .hc-cap, .hc-ship-pics .hc-cap { display: none; } } /* touch: captions show in the viewer, not over the car */
-@media (max-width: 860px) { .hc-ship-pics { order: 2; } }
+@media (hover: none) { .ho-grid .hc-cap { display: none; } } /* touch: captions show in the viewer, not over the car */
+@media (max-width: 860px) { .ship-car { order: 2; width: 100%; max-width: 520px; margin-inline: auto; } }
 @media (max-width: 600px) {
   .ho-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 8px; }
   .ho-grid .hc-item { grid-column: span 1; }
@@ -243,3 +240,16 @@
   .lb { padding: 12px; }
   .lb .lb-p, .lb .lb-n { top: auto; bottom: 22px; }
 }
+
+/* shipping carousel: every photo shown whole, tall or wide, with no frame around it */
+.ship-car { min-width: 0; }
+.ship-stage { position: relative; aspect-ratio: 3 / 4; touch-action: pan-y pinch-zoom; }
+.ship-stage .hc-item.ship-slide { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.ship-stage .hc-item.ship-slide.on { opacity: 1; visibility: visible; }
+.ship-stage .ship-slide img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: var(--radius); }
+.ship-stage .ship-slide:hover img { transform: none; }
+.ship-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(6,8,12,.72); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.ship-arrow:hover { background: rgba(59,130,246,.85); }
+.ship-arrow.prev { left: 10px; } .ship-arrow.next { right: 10px; }
+.hc-ship p.ship-cap { margin: 12px auto 0; text-align: center; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .ship-stage .hc-item.ship-slide { transition: none; } }
