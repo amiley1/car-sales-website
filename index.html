@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex Miley JDM — Quality Used Cars</title>
-<meta name="description" content="Hand-picked Skyline GT-Rs, Supras and JDM icons from the Gold Coast, with shipping available Australia-wide and internationally. Browse current stock and enquire online.">
+<title>Alex Miley JDM — Skyline GT-R &amp; JDM Cars for Sale, Gold Coast</title>
+<meta name="description" content="Alex Miley JDM sells Nissan Skyline GT-Rs and Japanese performance cars on the Gold Coast, with shipping Australia-wide. See current stock and reviews.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://www.alexmileyjdm.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alex Miley JDM">
-<meta property="og:title" content="Alex Miley JDM — Quality Used Cars">
-<meta property="og:description" content="Hand-picked Skyline GT-Rs, Supras and JDM icons from the Gold Coast, with shipping available Australia-wide and internationally. Browse current stock and enquire online.">
+<meta property="og:url" content="https://www.alexmileyjdm.com/">
+<meta property="og:title" content="Alex Miley JDM — Skyline GT-R &amp; JDM Cars for Sale, Gold Coast">
+<meta property="og:description" content="Alex Miley JDM sells Nissan Skyline GT-Rs and Japanese performance cars on the Gold Coast, with shipping Australia-wide. See current stock and reviews.">
 <meta property="og:image" content="https://www.alexmileyjdm.com/assets/site/hero-r32.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -25,6 +26,60 @@
 <script src="script.js" defer></script>
 <!-- Alpine.js (interactivity) -->
 <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://www.alexmileyjdm.com/#website",
+   "url": "https://www.alexmileyjdm.com/",
+   "name": "Alex Miley JDM",
+   "alternateName": [
+    "Alex Miley",
+    "Alex D Miley"
+   ],
+   "publisher": {
+    "@id": "https://www.alexmileyjdm.com/#business"
+   }
+  },
+  {
+   "@type": "AutoDealer",
+   "@id": "https://www.alexmileyjdm.com/#business",
+   "name": "Alex Miley JDM",
+   "url": "https://www.alexmileyjdm.com/",
+   "image": "https://www.alexmileyjdm.com/assets/site/hero-r32.jpg",
+   "logo": "https://www.alexmileyjdm.com/favicon-192.png",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gold Coast",
+    "addressRegion": "QLD",
+    "addressCountry": "AU"
+   },
+   "founder": {
+    "@id": "https://www.alexmileyjdm.com/#alex"
+   },
+   "sameAs": [
+    "https://www.instagram.com/alexmiley_/",
+    "https://www.youtube.com/@alexdmiley",
+    "https://www.facebook.com/marketplace/profile/100004675713917/"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.alexmileyjdm.com/#alex",
+   "name": "Alex Miley",
+   "alternateName": "Alex D Miley",
+   "url": "https://www.alexmileyjdm.com/",
+   "sameAs": [
+    "https://www.instagram.com/alexmiley_/",
+    "https://www.youtube.com/@alexdmiley",
+    "https://www.facebook.com/marketplace/profile/100004675713917/"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -36,6 +91,7 @@
     <div class="nav-links">
       <a href="stock">Stock</a>
       <a href="registry">Registry</a>
+      <a href="reviews">Reviews</a>
       <a href="#how">How it works</a>
       <a href="#gallery">Gallery</a>
       <a href="#compliance">Compliance</a>
@@ -51,6 +107,7 @@
   <div class="mobile-menu" :class="{ 'is-open': open }" x-cloak>
     <a href="stock" @click="open = false">Stock</a>
     <a href="registry" @click="open = false">Registry</a>
+    <a href="reviews" @click="open = false">Reviews</a>
     <a href="#how" @click="open = false">How it works</a>
     <a href="#gallery" @click="open = false">Gallery</a>
     <a href="#compliance" @click="open = false">Compliance</a>
@@ -316,6 +373,16 @@
   </div>
 </section>
 
+<!-- ========================================================= ABOUT === -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>Who is Alex Miley?</h2>
+    <p>Alex Miley JDM is Alex Miley's Japanese performance car business on the Gold Coast, Queensland, built around the Nissan Skyline GT-R.</p>
+    <p>See the <a href="stock">current stock</a>, read <a href="reviews">Alex Miley reviews</a>, watch <a href="https://www.youtube.com/@alexdmiley" target="_blank" rel="noopener">Alex Miley Reviews on YouTube</a> or follow <a href="https://www.instagram.com/alexmiley_/" target="_blank" rel="noopener">@alexmiley_ on Instagram</a>.</p>
+  </div>
+</section>
+
 <!-- ======================================================= ENQUIRE === -->
 <section id="enquire" class="enquire">
   <div class="wrap">
@@ -421,6 +488,7 @@
         <h4>— Explore</h4>
         <a href="stock">Current stock</a>
         <a href="registry">GT-R Registry</a>
+        <a href="reviews">Reviews</a>
         <a href="#how">How it works</a>
         <a href="#gallery">Gallery</a>
         <a href="#compliance">Compliance</a>
