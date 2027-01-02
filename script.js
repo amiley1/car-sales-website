@@ -7,6 +7,12 @@
 
 const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/alexdmiley@gmail.com';
 
+// Keep the address bar clean: old links to /index.html or #top show as plain "/".
+if (location.protocol.startsWith('http') && (/\/index\.html$/.test(location.pathname) || location.hash === '#top')) {
+  history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search +
+    (location.hash === '#top' ? '' : location.hash));
+}
+
 // Compliance map path data below traces Australia's real state borders
 // (public-domain geography), plotted on a 0 0 500 480 viewBox.
 const COMPLIANCE_STATES = [
@@ -187,7 +193,7 @@ function stockSection(opts = {}) {
         Alpine.store('enquiry').message = 'I’m interested in the ' + car.title + '.';
         target.scrollIntoView({ behavior: 'smooth' });
       } else {
-        window.location.href = 'index.html?car=' + encodeURIComponent(car.title) + '#enquire';
+        window.location.href = '/?car=' + encodeURIComponent(car.title) + '#enquire';
       }
     },
   };
@@ -232,7 +238,7 @@ function carDetail() {
       return this.car.status === 'available' ? 'available' : this.car.status === 'on hold' ? 'on-hold' : 'sold';
     },
     enquire() {
-      window.location.href = 'index.html?car=' + encodeURIComponent(this.car.title) + '#enquire';
+      window.location.href = '/?car=' + encodeURIComponent(this.car.title) + '#enquire';
     },
   };
 }
