@@ -111,49 +111,11 @@ document.addEventListener('alpine:init', () => {
   </div>
 </header>
 
-<!-- ======================================================== TAG BARS === -->
-<section class="rev-section">
-  <div class="wrap rev-tags-grid">
-    <div>
-      <div class="rev-head">
-        <div class="eyebrow">What stands out</div>
-        <h2>What buyers tag us for</h2>
-        <p>When a buyer rates a seller on Marketplace they can tag what stood out. These are the real tag counts from our profile.</p>
-      </div>
-      <div class="tag-bars">
-        <div class="tag-row">
-          <div class="tag-row-top"><span class="tag-name">Communication</span><span class="tag-count"><b>96</b> buyers</span></div>
-          <div class="tag-track"><span class="tag-fill" style="--w: 100%"></span></div>
-        </div>
-        <div class="tag-row">
-          <div class="tag-row-top"><span class="tag-name">Punctuality</span><span class="tag-count"><b>85</b> buyers</span></div>
-          <div class="tag-track"><span class="tag-fill" style="--w: 88.5%"></span></div>
-        </div>
-        <div class="tag-row">
-          <div class="tag-row-top"><span class="tag-name">Item description</span><span class="tag-count"><b>40</b> buyers</span></div>
-          <div class="tag-track"><span class="tag-fill" style="--w: 41.7%"></span></div>
-        </div>
-        <div class="tag-row">
-          <div class="tag-row-top"><span class="tag-name">Pricing</span><span class="tag-count"><b>33</b> buyers</span></div>
-          <div class="tag-track"><span class="tag-fill" style="--w: 34.4%"></span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="rev-note-card" style="margin-top: clamp(0px, 4vw, 96px);">
-      <h3>Why we show the numbers as they are</h3>
-      <p>Buying a performance import is a big decision, and the best proof is what other buyers actually did and said. So we show the real rating, not a highlight reel.</p>
-      <p>Communication and punctuality are the two things buyers tag most: replying quickly and turning up when we say we will. They're the two things we work hardest at.</p>
-      <p><a href="https://www.facebook.com/marketplace/profile/100004675713917/" target="_blank" rel="noopener">See the full profile on Facebook →</a></p>
-    </div>
-  </div>
-</section>
-
 <div x-data="handoverGallery()" @keydown.escape.window="close()" @keydown.arrow-right.window="open && next()" @keydown.arrow-left.window="open && prev()">
 
 <!-- ======================================================= HANDOVERS === -->
 <!-- Only add a photo with the buyer's OK. -->
-<section class="rev-section alt" id="handovers">
+<section class="rev-section" id="handovers">
   <div class="wrap">
     <div class="rev-head">
       <div class="eyebrow">Delivered</div>
@@ -206,7 +168,7 @@ document.addEventListener('alpine:init', () => {
 </section>
 
 <!-- ======================================================== DELIVERY === -->
-<section class="rev-section">
+<section class="rev-section alt">
   <div class="wrap hc-ship">
     <div class="hc-ship-pics">
       <button type="button" class="hc-item" @click="show(10)" data-cap="White R32 loaded for transport">
@@ -248,6 +210,44 @@ document.addEventListener('alpine:init', () => {
 </div>
 
 </div>
+
+<!-- ======================================================== TAG BARS === -->
+<section class="rev-section">
+  <div class="wrap rev-tags-grid">
+    <div>
+      <div class="rev-head">
+        <div class="eyebrow">What stands out</div>
+        <h2>What buyers tag us for</h2>
+        <p>When a buyer rates a seller on Marketplace they can tag what stood out. These are the real tag counts from our profile.</p>
+      </div>
+      <div class="tag-bars">
+        <div class="tag-row">
+          <div class="tag-row-top"><span class="tag-name">Communication</span><span class="tag-count"><b>96</b> buyers</span></div>
+          <div class="tag-track"><span class="tag-fill" style="--w: 100%"></span></div>
+        </div>
+        <div class="tag-row">
+          <div class="tag-row-top"><span class="tag-name">Punctuality</span><span class="tag-count"><b>85</b> buyers</span></div>
+          <div class="tag-track"><span class="tag-fill" style="--w: 88.5%"></span></div>
+        </div>
+        <div class="tag-row">
+          <div class="tag-row-top"><span class="tag-name">Item description</span><span class="tag-count"><b>40</b> buyers</span></div>
+          <div class="tag-track"><span class="tag-fill" style="--w: 41.7%"></span></div>
+        </div>
+        <div class="tag-row">
+          <div class="tag-row-top"><span class="tag-name">Pricing</span><span class="tag-count"><b>33</b> buyers</span></div>
+          <div class="tag-track"><span class="tag-fill" style="--w: 34.4%"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-note-card" style="margin-top: clamp(0px, 4vw, 96px);">
+      <h3>Why we show the numbers as they are</h3>
+      <p>Buying a performance import is a big decision, and the best proof is what other buyers actually did and said. So we show the real rating, not a highlight reel.</p>
+      <p>Communication and punctuality are the two things buyers tag most: replying quickly and turning up when we say we will. They're the two things we work hardest at.</p>
+      <p><a href="https://www.facebook.com/marketplace/profile/100004675713917/" target="_blank" rel="noopener">See the full profile on Facebook →</a></p>
+    </div>
+  </div>
+</section>
 
 <!-- ===================================================== EXPECTATIONS === -->
 <section class="rev-section alt">
