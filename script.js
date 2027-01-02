@@ -1,6 +1,6 @@
 // ==========================================================================
 // SITE LOGIC (Alpine.js components)
-// The enquiry and careers forms are emailed to the owner through Web3Forms
+// The enquiry form is emailed to the owner through Web3Forms
 // (web3forms.com). The access key is meant to be public.
 // ==========================================================================
 

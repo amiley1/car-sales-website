@@ -107,6 +107,9 @@
               <h1 x-text="car.title"></h1>
               <div class="car-detail-price" x-text="priceLabel()"></div>
               <template x-if="car.status !== 'sold'">
+                <p class="price-note" style="margin: -4px 0 14px; font-size: 13px; color: var(--text-dim); line-height: 1.5;">Price includes GST. On-road costs (such as registration, stamp duty and transfer fees) are not included.</p>
+              </template>
+              <template x-if="car.status !== 'sold'">
                 <div class="finance-box">
                   <strong class="finance-title">Finance</strong>
                   <p>Finance may be available through a licensed third-party provider. Ask us and, with your consent, we'll introduce you. Approval is subject to the provider's lending criteria, and fees and charges apply. We're not a credit provider and don't give credit advice.</p>
@@ -157,6 +160,7 @@
             <template x-for="(para, i) in descriptionParagraphs" :key="i">
               <p x-text="para"></p>
             </template>
+            <p class="state-note" style="margin-top: 18px; font-size: 13.5px; color: var(--text-dim);">Each state has its own legal rules for registration and compliance. Please contact us for further information.</p>
           </div>
         </div>
       </section>

@@ -6,19 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
 <link rel="canonical" href="https://www.alexmileyjdm.com/cars/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/">
-<title>Sold: 1990 Nissan Skyline R32 GTR Series 1 (Gunmetal, GT2860R Turbos) | Alex Miley JDM</title>
-<meta name="description" content="Sold. 1990 Nissan Skyline R32 GTR Series 1 (Gunmetal, GT2860R Turbos): 73,000 km, 5-speed Manual, Gunmetal Grey. Tidy low-km Series 1 in Gunmetal Grey with new Garrett GT2860R turbos, Nissan service history and a heap of the basic mods already done.">
+<title>Sold: 1990 Nissan Skyline R32 GT-R Series 1 (Gunmetal, GT2860R Turbos) | Alex Miley JDM</title>
+<meta name="description" content="Sold. 1990 Nissan Skyline R32 GT-R Series 1 (Gunmetal, GT2860R Turbos): 73,000 km, 5-speed Manual, Gunmetal Grey. Tidy low-km Series 1 in Gunmetal Grey with new Garrett GT2860R turbos, Nissan service history and a heap of the basic mods already done.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alex Miley JDM">
-<meta property="og:title" content="Sold: 1990 Nissan Skyline R32 GTR Series 1 (Gunmetal, GT2860R Turbos) | Alex Miley JDM">
-<meta property="og:description" content="Sold. 1990 Nissan Skyline R32 GTR Series 1 (Gunmetal, GT2860R Turbos): 73,000 km, 5-speed Manual, Gunmetal Grey. Tidy low-km Series 1 in Gunmetal Grey with new Garrett GT2860R turbos, Nissan service history and a heap of the basic mods already done.">
+<meta property="og:title" content="Sold: 1990 Nissan Skyline R32 GT-R Series 1 (Gunmetal, GT2860R Turbos) | Alex Miley JDM">
+<meta property="og:description" content="Sold. 1990 Nissan Skyline R32 GT-R Series 1 (Gunmetal, GT2860R Turbos): 73,000 km, 5-speed Manual, Gunmetal Grey. Tidy low-km Series 1 in Gunmetal Grey with new Garrett GT2860R turbos, Nissan service history and a heap of the basic mods already done.">
 <meta property="og:image" content="https://www.alexmileyjdm.com/assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/photo-1.jpg">
 <meta property="og:url" content="https://www.alexmileyjdm.com/cars/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/">
-<meta name="twitter:title" content="Sold: 1990 Nissan Skyline R32 GTR Series 1 (Gunmetal, GT2860R Turbos) | Alex Miley JDM">
-<meta name="twitter:description" content="Sold. 1990 Nissan Skyline R32 GTR Series 1 (Gunmetal, GT2860R Turbos): 73,000 km, 5-speed Manual, Gunmetal Grey. Tidy low-km Series 1 in Gunmetal Grey with new Garrett GT2860R turbos, Nissan service history and a heap of the basic mods already done.">
+<meta name="twitter:title" content="Sold: 1990 Nissan Skyline R32 GT-R Series 1 (Gunmetal, GT2860R Turbos) | Alex Miley JDM">
+<meta name="twitter:description" content="Sold. 1990 Nissan Skyline R32 GT-R Series 1 (Gunmetal, GT2860R Turbos): 73,000 km, 5-speed Manual, Gunmetal Grey. Tidy low-km Series 1 in Gunmetal Grey with new Garrett GT2860R turbos, Nissan service history and a heap of the basic mods already done.">
 <meta name="twitter:image" content="https://www.alexmileyjdm.com/assets/stock-sync/1990-nissan-skyline-r32-gtr-series-1-gunmetal-gt2860r-73k/photo-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -113,6 +113,9 @@
               <h1 x-text="car.title"></h1>
               <div class="car-detail-price" x-text="priceLabel()"></div>
               <template x-if="car.status !== 'sold'">
+                <p class="price-note" style="margin: -4px 0 14px; font-size: 13px; color: var(--text-dim); line-height: 1.5;">Price includes GST. On-road costs (such as registration, stamp duty and transfer fees) are not included.</p>
+              </template>
+              <template x-if="car.status !== 'sold'">
                 <div class="finance-box">
                   <strong class="finance-title">Finance</strong>
                   <p>Finance may be available through a licensed third-party provider. Ask us and, with your consent, we'll introduce you. Approval is subject to the provider's lending criteria, and fees and charges apply. We're not a credit provider and don't give credit advice.</p>
@@ -163,6 +166,7 @@
             <template x-for="(para, i) in descriptionParagraphs" :key="i">
               <p x-text="para"></p>
             </template>
+            <p class="state-note" style="margin-top: 18px; font-size: 13.5px; color: var(--text-dim);">Each state has its own legal rules for registration and compliance. Please contact us for further information.</p>
           </div>
         </div>
       </section>

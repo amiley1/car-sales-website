@@ -15,14 +15,9 @@ swap those for the real thing before launch.
    replace the `.compare-layer`, `.carousel-slide`, `.reel-card`, and
    `.video-card` markup with real content. Stock and car-detail photos are
    already real (synced from Facebook Marketplace, see point 4).
-3. **Forms** — this site posts to Formspree (works on any static host,
-   including GitHub Pages). In `script.js`, replace `FORM_ENDPOINTS.enquiry`
-   and `FORM_ENDPOINTS.careers` with your real Formspree endpoint URLs
-   (create a free account at formspree.io, one form per endpoint).
-   - If you ever move hosting to Netlify, you can instead wire these up as
-     real Netlify Forms (add `data-netlify="true"` + a hidden form clone of
-     each form, and post to `/` instead of Formspree) — ask if you want that
-     version.
+3. **Forms** — the enquiry form on the home page emails the owner through
+   Web3Forms (web3forms.com). The access key in `script.js` is public by design.
+   The careers page has no form: applicants email the owner directly.
 4. **Stock** — edit `stock.json` directly to add/remove/update listings. No
    build step needed; every page fetches it at runtime. One JSON file drives
    three views:
@@ -58,10 +53,11 @@ swap those for the real thing before launch.
 5. **Compliance guide copy** — the per-state roadworthy info in `script.js`
    (`COMPLIANCE_STATES`) is a general guide, not legal advice — double check
    current rules with each state's road authority before publishing.
-6. **Legal pages** — `terms.html` and `privacy.html` are a strong starting
-   draft (as-is sale terms, ACL carve-out, Formspree data disclosure) but
-   still have bracketed placeholders (`[Business Name]`, `[insert ABN]`,
-   etc.) and should be reviewed by a solicitor before you rely on them.
+6. **Legal pages** — `terms.html` and `privacy.html` follow the standing rules
+   for the site (Queensland compliance wording, negotiated deposits, full
+   third-party disclosure). They should be reviewed by a solicitor before you
+   rely on them, and the Privacy page must be updated whenever a new
+   third-party service is added to the site.
 
 ## Running locally
 

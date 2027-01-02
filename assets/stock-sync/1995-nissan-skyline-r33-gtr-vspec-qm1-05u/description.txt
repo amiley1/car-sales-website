@@ -1,6 +1,6 @@
-1995 Nissan Skyline R33 GTR Vspec
+1995 Nissan Skyline R33 GT-R Vspec
 148,000kms
-Clean Ppsr title
+Clean PPSR title
 Factory QM1 White Car
 Series 1 Vspec Model
 Vspec Active LSD
@@ -42,5 +42,5 @@ Impul shift knob
 Defi Turbo, Oil P, Oil T, Water T and Ext T gauges
 Nismo front bar ducts
 Nismo pillar trims
-Nismo GTR end caps
+Nismo GT-R end caps
 N1 Bonnet lip
