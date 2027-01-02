@@ -267,14 +267,14 @@
       <div class="stock-grid">
         <template x-for="car in filtered" :key="car.id">
           <div class="car-card">
-            <a class="car-photo" :href="'car?slug=' + car.slug" :style="'--bg:url(\'' + car.photos[0] + '\')'">
+            <a class="car-photo" :href="'/cars/' + car.slug + '/'" :style="'--bg:url(\'' + car.photos[0] + '\')'">
               <img :src="car.photos[0]" :alt="car.title" loading="lazy">
               <span class="car-badge" :class="badgeClass(car)" x-text="car.status"></span>
               <span class="car-price" x-text="priceLabel(car)"></span>
             </a>
             <div class="car-body">
               <div>
-                <a :href="'car?slug=' + car.slug" class="car-title-link"><h3 x-text="car.title"></h3></a>
+                <a :href="'/cars/' + car.slug + '/'" class="car-title-link"><h3 x-text="car.title"></h3></a>
                 <div class="car-meta" x-text="car.location"></div>
               </div>
               <div class="car-tags">

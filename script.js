@@ -220,8 +220,8 @@ function stockSection(opts = {}) {
   };
 }
 
-// Individual car page (car.html?slug=...) — pulls the matching entry out of
-// the same stock.json, so a new sync just needs a slug to get its own page.
+// Individual car page. Each car gets a generated page at /cars/<slug>/ (see the build_car_pages.py
+// tool); it pulls the matching entry out of stock.json. car.html?slug=... is the fallback.
 function carDetail() {
   return {
     car: null,
@@ -229,9 +229,18 @@ function carDetail() {
     notFound: false,
     photoIndex: 0,
     async init() {
-      const slug = new URLSearchParams(location.search).get('slug');
+      // Generated pages (/cars/<slug>/) carry their slug on <body>. Old car?slug=... links still work
+      // and are forwarded to the clean URL when that page exists.
+      const fromPage = document.body.dataset.slug;
+      const slug = fromPage || new URLSearchParams(location.search).get('slug');
+      if (!fromPage && slug && /^[a-z0-9][a-z0-9.-]*$/.test(slug)) {
+        try {
+          const probe = await fetch('/cars/' + slug + '/', { method: 'HEAD' });
+          if (probe.ok) { location.replace('/cars/' + slug + '/'); return; }
+        } catch (e) { /* fall through and render in place */ }
+      }
       try {
-        const res = await fetch('stock.json');
+        const res = await fetch('/stock.json');
         const cars = await res.json();
         this.car = cars.find((c) => c.slug === slug) || null;
         if (!this.car) this.notFound = true;
