@@ -818,3 +818,11 @@ footer .wrap { padding: clamp(44px, 5vw, 68px) clamp(16px, 4vw, 48px); }
 .job-apply-alt a { color: #1d4ed8; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .job-card:hover { transform: translateY(-6px); border-color: var(--accent); } }
 @media (max-width: 860px) { .job-hero-grid, .job-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Legal notes (lists, consent box, form note) ---- */
+.legal-page ul { margin: 0 0 14px; padding-left: 20px; }
+.legal-page li { font-size: 14.5px; line-height: 1.7; color: var(--text-dim); margin-bottom: 6px; }
+.form-consent { display: flex; gap: 10px; align-items: flex-start; margin: 2px 0 12px; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.form-consent input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+.form-note { font-size: 12.5px; line-height: 1.5; margin: 0 0 14px; opacity: .8; }
+.form-note a { color: inherit; text-decoration: underline; }

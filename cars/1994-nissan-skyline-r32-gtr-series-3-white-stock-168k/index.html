@@ -113,14 +113,14 @@
               <h1 x-text="car.title"></h1>
               <div class="car-detail-price" x-text="priceLabel()"></div>
               <template x-if="car.status !== 'sold'">
-                <p class="price-note" style="margin: -4px 0 14px; font-size: 13px; color: var(--text-dim); line-height: 1.5;">Price includes GST. On-road costs (such as registration, stamp duty and transfer fees) are not included.</p>
+                <p class="price-note" style="margin: -4px 0 14px; font-size: 13px; color: var(--text-dim); line-height: 1.5;">Price includes GST. On-road costs (such as registration, stamp duty and transfer fees) are not included. Some photos have had the background or lighting tidied. <a href="terms" style="color: var(--accent); text-decoration: underline;">Your warranty and cooling-off rights</a></p>
               </template>
               <template x-if="car.status !== 'sold'">
                 <div class="finance-box">
                   <strong class="finance-title">Finance</strong>
                   <p>Finance may be available through a licensed third-party provider. Ask us and, with your consent, we'll introduce you. Approval is subject to the provider's lending criteria, and fees and charges apply. We're not a credit provider and don't give credit advice.</p>
                   <p class="finance-disclosure">We may receive a commission or other benefit from the provider if you take out finance through our introduction.</p>
-                  <button type="button" class="btn btn-outline" @click="enquire">Ask about finance</button>
+                  <button type="button" class="btn btn-outline" @click="enquire(true)">Ask about finance</button>
                 </div>
               </template>
               <div class="car-tags">

@@ -67,7 +67,7 @@
     <div class="hero-inner">
       <div class="eyebrow">Skyline GT-R · Supra · JDM icons</div>
       <h1>JDM legends,<br><mark>done properly.</mark></h1>
-      <p>Skyline GT-Rs, Supras and the rest of Japan's best — hand-picked and sold with the history to back them up. Have a look at what's in the yard right now.</p>
+      <p>Skyline GT-Rs, Supras and the rest of Japan's best — hand-picked and sold with the history we hold on each one. Have a look at what's in the yard right now.</p>
       <div class="cta-row">
         <a href="stock" class="btn btn-primary">Browse stock</a>
         <a href="#enquire" class="btn btn-outline">Make an enquiry</a>
@@ -82,7 +82,7 @@
     <div class="spec-grid">
       <div class="spec-card">
         <h3>Skyline GT-R</h3>
-        <p>R32, R33 and R34 — sourced and sold with the history and paperwork to back them up.</p>
+        <p>R32, R33 and R34 — sourced and sold with the history and paperwork we hold for each car.</p>
       </div>
       <div class="spec-card">
         <h3>Supra &amp; JDM icons</h3>
@@ -117,8 +117,8 @@
       </div>
       <div class="step-card">
         <div class="step-num">03</div>
-        <h3>Drive away</h3>
-        <p>Sign the paperwork and drive away in your next car.</p>
+        <h3>Take it home</h3>
+        <p>Sign the paperwork, then collect your next car or have it transported to you.</p>
       </div>
     </div>
   </div>
@@ -344,6 +344,12 @@
               <label for="enq-message">Message</label>
               <textarea id="enq-message" name="message" rows="4" x-model="$store.enquiry.message" placeholder="Tell us what you're after…"></textarea>
             </div>
+
+            <label class="form-consent">
+              <input type="checkbox" name="finance_consent" value="Yes: pass my details to a finance provider">
+              <span>Optional: I'm interested in finance. You may pass my name, contact details and what I want to finance to a licensed finance provider. I understand you may be paid a commission.</span>
+            </label>
+            <p class="form-note">We use your details to answer your enquiry. See our <a href="privacy">Privacy Policy</a>.</p>
 
             <template x-if="error">
               <div class="form-error">We couldn't send that. Please email us at <a href="mailto:alexdmiley@gmail.com">alexdmiley@gmail.com</a> instead.</div>
