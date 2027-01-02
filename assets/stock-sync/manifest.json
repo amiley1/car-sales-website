@@ -71,7 +71,7 @@
     "title": "1994 Nissan Skyline R32 GTR Series 3",
     "slug": "1994-nissan-skyline-r32-gtr-series-3",
     "price": "A$80,000",
-    "status": "available",
+    "status": "sold",
     "listed_date": "7/20",
     "fb_item_id": "2332360490905926",
     "description_file": "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3/description.txt",
@@ -82,7 +82,7 @@
       "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3/photo-4.png",
       "assets/stock-sync/1994-nissan-skyline-r32-gtr-series-3/photo-5.png"
     ],
-    "synced_at": "2026-08-02"
+    "synced_at": "2027-01-02"
   },
   {
     "title": "1992 Nissan Skyline R32 GTST",
@@ -236,7 +236,7 @@
     "title": "1989 Nissan Skyline R32 GTR Series 1",
     "slug": "1989-nissan-skyline-r32-gtr-series-1-zenitani-os",
     "price": "A$82,500",
-    "status": "available",
+    "status": "sold",
     "listed_date": "12/20",
     "fb_item_id": "1790283028744676",
     "description_file": "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/description.txt",
@@ -246,7 +246,7 @@
       "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/photo-3.jpg",
       "assets/stock-sync/1989-nissan-skyline-r32-gtr-series-1-zenitani-os/photo-4.jpg"
     ],
-    "synced_at": "2026-12-26"
+    "synced_at": "2027-01-02"
   },
   {
     "title": "1990 Nissan Skyline R32 GTS4",
