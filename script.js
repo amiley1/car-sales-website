@@ -1,16 +1,27 @@
 // ==========================================================================
 // SITE LOGIC (Alpine.js components)
-// The enquiry form is emailed to the owner through FormSubmit (formsubmit.co).
-// The careers form posts to FormSubmit straight from careers.html so that the
-// resume file is attached.
+// The enquiry and careers forms are emailed to the owner through Web3Forms
+// (web3forms.com). The access key is meant to be public.
 // ==========================================================================
 
-const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/alexdmiley@gmail.com';
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const FORM_ACCESS_KEY = '521b59be-4cef-4ca7-bdf8-00a265a74744';
 
-// Keep the address bar clean: old links to /index.html or #top show as plain "/".
-if (location.protocol.startsWith('http') && (/\/index\.html$/.test(location.pathname) || location.hash === '#top')) {
-  history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search +
-    (location.hash === '#top' ? '' : location.hash));
+// Emails a form's fields to the owner. Resolves to true only if it was accepted.
+async function sendForm(form, subject) {
+  const data = new FormData(form);
+  data.append('access_key', FORM_ACCESS_KEY);
+  data.append('subject', subject);
+  data.append('from_name', 'alexmileyjdm.com');
+  const res = await fetch(FORM_ENDPOINT, {
+    method: 'POST',
+    body: data,
+    headers: { Accept: 'application/json' },
+    // Give up rather than spin forever if the form service is down.
+    signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
+  });
+  const reply = await res.json().catch(() => ({}));
+  return res.ok && String(reply.success) === 'true';
 }
 
 // Compliance map path data below traces Australia's real state borders
@@ -258,18 +269,8 @@ function enquiryForm() {
     async submit(e) {
       this.submitting = true;
       this.error = false;
-      const form = e.target;
       try {
-        const res = await fetch(ENQUIRY_ENDPOINT, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-          // Give up rather than spin forever if the form service is down.
-          signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
-        });
-        // FormSubmit can answer 200 without sending, so check the body too.
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && String(data.success) === 'true') this.submitted = true;
+        if (await sendForm(e.target, 'New enquiry from alexmileyjdm.com')) this.submitted = true;
         else this.error = true;
       } catch (err) {
         this.error = true;
@@ -283,13 +284,25 @@ function enquiryForm() {
   };
 }
 
-// Careers application (careers.html). A normal form post, so the resume is
-// attached; FormSubmit then sends the visitor back with ?sent=1.
+// Careers application (careers.html). The resume is emailed separately.
 function careersApplyForm() {
   return {
-    submitted: new URLSearchParams(location.search).get('sent') === '1',
     submitting: false,
+    submitted: false,
+    error: false,
     name: '',
+    async submit(e) {
+      this.submitting = true;
+      this.error = false;
+      try {
+        if (await sendForm(e.target, 'Job application from alexmileyjdm.com')) this.submitted = true;
+        else this.error = true;
+      } catch (err) {
+        this.error = true;
+      } finally {
+        this.submitting = false;
+      }
+    },
     reset() {
       this.submitted = false;
     },
